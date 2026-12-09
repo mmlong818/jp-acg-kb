@@ -1,0 +1,13 @@
+# 抓取的原始数据与百科原文：体积大，且是他站内容，不随仓库分发（可用 scripts/ 重新采集）
+data/raw/*
+!data/raw/jp_awards.json
+!data/raw/jp_platform_rankings.json
+!data/raw/jp_market_facts.json
+data/kb/sources/
+data/kb/batches/
+data/kb/doujin_index.json
+data/kb/log_*.txt
+# SQLite 成品：53MB，含なろう作品简介原文，不入库；按 README「重新采集」生成
+data/jp_acg.db
+__pycache__/
+.playwright-mcp/

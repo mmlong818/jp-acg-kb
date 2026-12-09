@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本二次元受众偏好数据库</title>
+<style>
+:root{
+  --ink:#000; --paper:#fff; --rule:#f0f0f0; --edge:#ddd; --strip:#ccc; --sec:#999; --text2:#666;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --seq:#257de0;
+  --sans:"Libre Franklin","Segoe UI","Microsoft YaHei","Yu Gothic","Meiryo",sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow","Microsoft YaHei","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.mast{display:flex;gap:40px;align-items:flex-end;margin-top:30px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.mark{background:var(--ink);color:#fff;font:700 22px/1.15 var(--cond);padding:16px 12px 14px;width:140px;flex:none;letter-spacing:0}
+.mast-r{flex:1;min-width:0}
+.mission{font-size:12px;color:var(--ink);margin:0 0 26px}
+.mission b{font-weight:700}
+nav.sec{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav.sec a{font:400 30px/1 var(--cond);color:var(--sec);text-decoration:none}
+nav.sec a.on{color:var(--ink);font-weight:700}
+nav.sec a:hover{color:var(--ink)}
+.lip{min-height:43px;border-bottom:1px solid var(--strip);box-shadow:rgba(0,0,0,.3) 0 8px 8px -5px inset;margin-bottom:10px}
+.lip .wrap{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;min-height:43px}
+.lip a{font-weight:700;font-size:16px;text-decoration:none;color:var(--sec);cursor:pointer}
+.lip a.on{color:var(--ink)}
+.lip span.cnt{font-weight:400;font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;align-items:center;font-size:12px;margin:10px 0 12px}
+.filters label{color:var(--text2)}
+.filters .grp{display:flex;gap:8px;align-items:center}
+.filters .grp a{cursor:pointer;text-decoration:none;color:var(--text2)}
+.filters .grp a.on{font-weight:700;color:var(--ink)}
+input[type=search],input[type=text],select{font:12px/1.6 var(--sans);height:30px;padding:0 8px;border:1px solid var(--edge);border-radius:3px;background:#fff;box-shadow:rgba(0,0,0,.05) 1px 1px 3px 1px inset}
+input[type=search]{width:200px}
+button,.btn{font:12px/1.6 var(--sans);height:30px;padding:0 10px;background:var(--sec);color:#fff;border:0;border-radius:2px;cursor:pointer}
+button:hover{background:#666} button:disabled{opacity:.4;cursor:default}
+h2{font:700 16px/1.2 var(--sans);margin:28px 0 6px}
+h2 small{font-weight:400;font-size:12px;color:var(--text2);margin-left:8px}
+p.note{font-size:12px;color:var(--text2);margin:4px 0 10px;max-width:820px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:12px;font-weight:700;text-align:left;border-bottom:1px solid var(--ink);padding:6px 8px 6px 0;white-space:nowrap;vertical-align:bottom}
+th.s{cursor:pointer} th.s:hover{text-decoration:underline}
+td{border-bottom:1px solid var(--rule);padding:5px 8px 5px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer} tr.click:hover td{background:#fafafa}
+tr.open td{background:#fafafa;border-bottom-color:var(--ink)}
+.sub{color:var(--sec);font-size:12px}
+.ja{font-size:12px;color:var(--text2)}
+.up{font-weight:700} .dim-tag{font-size:11px;border:1px solid var(--edge);border-radius:2px;padding:0 4px;color:var(--text2);white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 30px}
+.stats{display:flex;flex-wrap:wrap;gap:0 40px;border-bottom:1px solid var(--rule);padding:6px 0 14px}
+.stat b{display:block;font:700 34px/1.1 var(--cond)} .stat span{font-size:12px;color:var(--text2)}
+.detail{padding:10px 0 18px;display:grid;grid-template-columns:600px 1fr;gap:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:12px;border:1px solid var(--ink);border-radius:2px;padding:2px 6px;cursor:pointer;background:#fff}
+.chip.sel{background:var(--ink);color:#fff}
+.chip.ghost{border-color:var(--edge);color:var(--text2)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin:2px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--ink);font-size:12px;padding:6px 8px;z-index:9;display:none;line-height:1.5}
+.pager{display:flex;gap:6px;align-items:center;font-size:12px;margin:12px 0}
+footer{border-top:5px solid var(--ink);margin-top:40px;padding:10px 0 40px;font-size:12px;color:var(--text2);display:flex;justify-content:space-between;gap:20px}
+.heat td.h{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;padding:4px 6px}
+.bar{display:inline-block;height:8px;background:var(--s1);border-radius:0 4px 4px 0;vertical-align:middle}
+ul.plain{list-style:none;padding:0;margin:0} ul.plain li{border-bottom:1px solid var(--rule);padding:6px 0}
+.kb{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+.kb-list{max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:10px;border-top:1px solid var(--ink)}
+.kb-list a{display:block;padding:6px 6px 6px 0;border-bottom:1px solid var(--rule);text-decoration:none;cursor:pointer}
+.kb-list a:hover{background:#fafafa}.kb-list a.on{background:var(--ink);color:#fff;padding-left:6px}.kb-list a.on .ja,.kb-list a.on .sub{color:#ccc}
+.entry h1{font:700 40px/1.1 var(--cond);margin:0 0 4px}.entry .names{color:var(--text2);margin-bottom:10px}
+.entry h3{font:700 13px/1.4 var(--sans);margin:20px 0 4px;border-top:1px solid var(--ink);padding-top:6px}
+.entry p{margin:4px 0;max-width:760px}.entry ol,.entry ul{margin:4px 0;padding-left:22px;max-width:760px}.entry li{margin:2px 0}
+.entry .lead{font-size:16px;line-height:1.7}
+.analysis{background:#fafafa;border-left:5px solid var(--ink);padding:2px 16px 12px;margin-top:24px}
+.analysis h3{border-top:0}
+.rel a{cursor:pointer;text-decoration:underline}
+@media(max-width:900px){.kb{grid-template-columns:1fr}.kb-list{position:static;max-height:260px}}
+@media(max-width:900px){.cols,.cols3,.detail{grid-template-columns:1fr}header.mast{flex-direction:column;align-items:flex-start;gap:14px}nav.sec a{font-size:24px}.mission{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="mark">日本二次元<br>偏好数据库</div>
+    <div class="mast-r">
+      <p class="mission">面向日本二次元受众的短剧选题与剧本审查：<b>题材、世界观、角色、套路</b>，以及漫画、游戏、日剧里可借用的<b>技法</b>的百科式知识条目，附 2018–2026 年的热度数据。<span id="gen"></span></p>
+      <nav class="sec" id="nav"></nav>
+    </div>
+  </header>
+</div>
+<div class="lip"><div class="wrap" id="lip"></div></div>
+<div class="wrap">
+  <main id="main"></main>
+  <footer><div>知识库取材：萌娘百科、同人用語の基礎知識、日文维基百科、pixiv 标签。统计数据来源：AniList、小説家になろう API、Wikimedia Pageviews（日文维基）、VNDB、日文维基百科榜单条目、各平台公开年榜报道。口径与局限见「说明」。</div><div id="foot"></div></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const D=window.DB, Y=D.meta.years, $=s=>document.querySelector(s), main=$("#main"), lip=$("#lip"), tip=$("#tip");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n==null?"–":n>=1e8?(n/1e8).toFixed(1)+"亿":n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"万":String(n);
+const pct=v=>v==null?"–":(v>=10?v.toFixed(0):v.toFixed(1))+"%";
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const TAG=new Map(D.tags.map(t=>[t.i,t]));
+const SCOPES={anime:"动画",manga:"漫画",novel:"轻小说",narou_rank:"なろう季度榜",vn_char:"视觉小说角色"};
+const MED={anime:"动画",manga:"漫画",novel:"轻小说"};
+const DIMS=["题材","世界观","角色","套路"];
+const EARLY=[0,1,2], RECENT=[Y.length-3,Y.length-2,Y.length-1];
+const pick=(a,ix)=>mean(ix.map(i=>a[i]||0));
+function trend(t,scope,aud="全部"){const a=t.y[scope]&&t.y[scope][aud];if(!a)return null;const e=pick(a,EARLY),r=pick(a,RECENT);return{a,e,r,d:r-e}}
+const tagName=t=>`${esc(t.z)}${t.z!==t.n?` <span class="ja">${esc(t.n)}</span>`:""}`;
+const delta=d=>`<span class="${Math.abs(d)>=1?"up":""}">${d>0?"+":""}${d.toFixed(1)}</span>`;
+
+/* ---------- 图表 ---------- */
+function spark(a,w=90,h=20){const m=Math.max(...a,0.01);const p=a.map((v,i)=>`${(i*(w-4)/(a.length-1)+2).toFixed(1)},${(h-2-(v/m)*(h-5)).toFixed(1)}`).join(" ");
+  return `<svg width="${w}" height="${h}" role="img" aria-label="2018–2026 走势"><polyline points="${p}" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${w-2}" cy="${(h-2-(a[a.length-1]/m)*(h-5)).toFixed(1)}" r="2" fill="var(--s1)"/></svg>`}
+let chartSeq=0;
+function lineChart(series,unit="%"){ // series:[{name,color,data}]
+  const W=600,H=230,L=38,R=70,T=10,B=24,id="c"+(++chartSeq);
+  const mx=Math.max(...series.flatMap(s=>s.data),0.1)*1.1, x=i=>L+i*(W-L-R)/(Y.length-1), y=v=>T+(1-v/mx)*(H-T-B);
+  const ticks=[0,.25,.5,.75,1].map(f=>f*mx);
+  let g=ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#666">${v.toFixed(v<10?1:0)}</text>`).join("");
+  g+=Y.map((yr,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#666">${yr}</text>`).join("");
+  const ends=series.map(s=>({s,y:y(s.data[s.data.length-1])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  g+=series.map(s=>`<polyline points="${s.data.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`+s.data.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>`).join("")).join("");
+  g+=ends.map(e=>`<text x="${W-R+8}" y="${e.y+4}" font-size="11" fill="#191919">${esc(e.s.name)}</text>`).join("");
+  g+=`<line id="${id}x" y1="${T}" y2="${H-B}" stroke="#999" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" data-chart="${id}"/>`;
+  setTimeout(()=>{const r=document.querySelector(`[data-chart=${id}]`);if(!r)return;const ln=document.getElementById(id+"x");
+    r.onmousemove=e=>{const b=r.getBoundingClientRect();const i=Math.max(0,Math.min(Y.length-1,Math.round((e.clientX-b.left)/b.width*(Y.length-1))));
+      ln.setAttribute("x1",x(i));ln.setAttribute("x2",x(i));ln.setAttribute("visibility","visible");
+      showTip(e,`<b>${Y[i]}</b><br>`+series.map(s=>`<i style="display:inline-block;width:8px;height:8px;background:${s.color};border-radius:2px"></i> ${esc(s.name)} ${s.data[i].toFixed(1)}${unit}`).join("<br>"))};
+    r.onmouseleave=()=>{ln.setAttribute("visibility","hidden");tip.style.display="none"}},0);
+  return `<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>`}
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+"px";tip.style.top=(e.clientY+14)+"px"}
+const heat=(v,mx)=>`background:color-mix(in srgb,var(--seq) ${Math.round(Math.min(1,v/mx)*70)}%,#fff);color:${v/mx>.6?"#fff":"#191919"}`;
+
+/* ---------- 通用表格 ---------- */
+function pager(st,total,per){const pages=Math.max(1,Math.ceil(total/per));st.page=Math.min(st.page||1,pages);
+  return `<div class="pager"><button data-pg="-1" ${st.page<=1?"disabled":""}>上一页</button><b>${st.page}</b> / ${pages}<button data-pg="1" ${st.page>=pages?"disabled":""}>下一页</button><span class="sub">共 ${total} 条</span></div>`}
+function bindPager(st,render){main.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.page+=+b.dataset.pg;render();scrollTo(0,0)})}
+const grp=(key,opts,cur)=>`<span class="grp">${opts.map(([v,l])=>`<a data-f="${key}" data-v="${esc(v)}" class="${String(cur)===String(v)?"on":""}">${esc(l)}</a>`).join("")}</span>`;
+function bindFilters(st,render){main.querySelectorAll("a[data-f]").forEach(a=>a.onclick=()=>{st[a.dataset.f]=a.dataset.v;st.page=1;render()});
+  main.querySelectorAll("select[data-f]").forEach(s=>s.onchange=()=>{st[s.dataset.f]=s.value;st.page=1;render()});
+  main.querySelectorAll("input[data-f]").forEach(i=>i.oninput=()=>{st[i.dataset.f]=i.value;st.page=1;clearTimeout(i._t);i._t=setTimeout(()=>{render();const n=main.querySelector(`input[data-f=${i.dataset.f}]`);n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)})}
+const workRow=w=>`<tr><td>${esc(w[2]||w[3])}<div class="ja">${esc(w[3]||"")}</div></td><td>${MED[w[1]]}<div class="sub">${esc(w[5]||"")}</div></td><td class="n">${w[4]||"–"}</td><td>${esc(w[11])}${w[12]?`<div class="sub">${esc(w[12])}</div>`:""}</td><td class="n">${fmt(w[8])}</td><td class="n">${w[9]??"–"}</td><td class="n">${fmt(w[10])}</td><td><span class="sub">${w[15].slice(0,7).map(i=>TAG.get(i)).filter(Boolean).map(t=>esc(t.z)).join(" · ")}</span></td></tr>`;
+const WORK_HEAD=`<tr><th>作品</th><th>媒介</th><th class="n">年份</th><th>受众</th><th class="n" title="AniList 收藏人数（全球）">全球人气</th><th class="n">评分</th><th class="n" title="日文维基条目 2018 年以来累计浏览量（系列级）">日本维基浏览</th><th>主要标签</th></tr>`;
+
+/* ---------- 概览 ---------- */
+function movers(scope,dim,dir,aud="全部",minShare=1.5){
+  return D.tags.map(t=>({t,tr:trend(t,scope,aud)})).filter(o=>o.tr&&o.t.d===dim&&Math.max(o.tr.e,o.tr.r)>=minShare)
+    .filter(o=>dir*o.tr.d>0.05).sort((a,b)=>dir*(b.tr.d-a.tr.d)).slice(0,8)}
+function moverTable(list){return `<table><tr><th>元素</th><th>走势</th><th class="n">18–20</th><th class="n">24–26</th><th class="n">变化</th></tr>${list.map(o=>`<tr><td>${tagName(o.t)}</td><td>${spark(o.tr.a)}</td><td class="n">${pct(o.tr.e)}</td><td class="n">${pct(o.tr.r)}</td><td class="n">${delta(o.tr.d)}</td></tr>`).join("")}</table>`}
+const ov={scope:"narou_rank",aud:"全部"};
+function viewOverview(){
+  lip.innerHTML=Object.entries({narou_rank:"なろう季度榜（日本 Web 小说读者）",anime:"动画",manga:"漫画",novel:"轻小说"}).map(([k,l])=>`<a data-s="${k}" class="${ov.scope===k?"on":""}">${l}</a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{ov.scope=a.dataset.s;viewOverview()});
+  const c=D.meta.counts;
+  let h=`<div class="stats"><div class="stat"><b>${fmt(D.meta.media.anime)}</b><span>部动画</span></div><div class="stat"><b>${fmt(D.meta.media.manga)}</b><span>部漫画</span></div><div class="stat"><b>${fmt(D.meta.media.novel)}</b><span>部轻小说</span></div><div class="stat"><b>${fmt(c.narou_novels)}</b><span>部なろう Web 小说</span></div><div class="stat"><b>${fmt(c.narou_rank)}</b><span>个季度榜席位</span></div><div class="stat"><b>${fmt(c.characters)}</b><span>个角色</span></div><div class="stat"><b>${fmt(c.awards+c.platform_rankings)}</b><span>条日本榜单记录</span></div></div>
+  <div class="filters"><label>受众</label>${grp("aud",[["全部","全部"],["男性向","男性向"],["女性向","女性向"]],ov.aud)}</div>
+  <p class="note">占比 = 该年${ov.scope==="narou_rank"?"四个季度榜（每榜前 300）上榜席位":"新作"}中带有该元素的比例${ov.aud!=="全部"?`（仅统计${ov.aud}作品）`:""}。「18–20」「24–26」为三年均值，变化为百分点。只列出占比曾达到 1.5% 的元素。</p>`;
+  for(const dim of DIMS){h+=`<div class="cols"><div><h2>${dim} · 上升最快</h2>${moverTable(movers(ov.scope,dim,1,ov.aud))}</div><div><h2>${dim} · 下降最快</h2>${moverTable(movers(ov.scope,dim,-1,ov.aud))}</div></div>`}
+  main.innerHTML=h;bindFilters(ov,viewOverview)}
+
+/* ---------- 元素库 ---------- */
+const el={scope:"anime",dim:"题材",aud:"全部",sort:"r",q:"",open:null,page:1};
+function viewElements(){
+  const isVn=el.scope==="vn_char";
+  const src=el.scope==="narou_rank"?"narou":isVn?"vndb":"anilist";
+  const dims=isVn?["角色"]:el.scope==="narou_rank"?[...DIMS,"未分类"]:DIMS;
+  if(!dims.includes(el.dim))el.dim=dims[0];
+  const base=D.tags.filter(t=>t.s===src&&(isVn?t.v:t.y[el.scope]));
+  lip.innerHTML=dims.map(d=>`<a data-d="${d}" class="${el.dim===d?"on":""}">${d} <span class="cnt">(${base.filter(t=>t.d===d).length})</span></a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{el.dim=a.dataset.d;el.page=1;el.open=null;viewElements()});
+  let rows=base.filter(t=>t.d===el.dim&&(!el.q||(t.z+t.n+(t.c||"")).toLowerCase().includes(el.q.toLowerCase())));
+  let h=`<div class="filters"><label>数据范围</label>${grp("scope",Object.entries(SCOPES),el.scope)}
+    ${isVn?`<label>分组</label>${grp("vg",[["","全部"],["Personality","性格"],["Role","身份"],["Hair","发型"],["Clothes","服装"]],el.vg||"")}`:`<label>受众</label>${grp("aud",[["全部","全部"],["男性向","男性向"],["女性向","女性向"]],el.aud)}<label>排序</label>${grp("sort",[["r","近三年占比"],["d","上升"],["f","下降"],["jp","日本偏好"]].filter(x=>x[0]!=="jp"||el.scope==="anime"),el.sort)}`}
+    <input type="search" data-f="q" placeholder="搜索元素（中/日/英）" value="${esc(el.q)}"></div>`;
+  if(isVn){
+    const segs=Object.keys(D.vn.segments);
+    rows.forEach(t=>t._m=Math.max(...segs.map(s=>t.v[s]?t.v[s][1]:0)));
+    const key=el.vsort||"男性向·女角色";if(el.vg)rows=rows.filter(t=>t.c===el.vg);rows.sort((a,b)=>((b.v[key]||[0,0])[1])-((a.v[key]||[0,0])[1]));
+    h+=`<p class="note">VNDB 收录的 2018 年以来日本原创视觉小说（美少女游戏 / 乙女游戏 / BL 游戏）中，主角与可攻略角色带有该属性的比例。用来看「男性向作品里的女角色」「女性向作品里的男角色」各自常见的人设。点列名排序。</p>
+    <table><tr><th>属性</th><th>分组</th>${segs.map(s=>`<th class="n s" data-vs="${s}">${s}<br><span class="sub">${D.vn.segments[s]} 人</span></th>`).join("")}</tr>
+    ${rows.slice(0,150).map(t=>`<tr><td>${tagName(t)}</td><td class="sub">${({Personality:"性格",Role:"身份",Hair:"发型",Clothes:"服装"})[t.c]||esc(t.c)}</td>${segs.map(s=>{const v=t.v[s];return `<td class="n h" style="${v?heat(v[1],30):""}">${v?pct(v[1]):"–"}</td>`}).join("")}</tr>`).join("")}</table>`;
+    main.innerHTML=h;bindFilters(el,viewElements);main.querySelectorAll("[data-vs]").forEach(th=>th.onclick=()=>{el.vsort=th.dataset.vs;viewElements()});return}
+  rows=rows.map(t=>({t,tr:trend(t,el.scope,el.aud),m:trend(t,el.scope,"男性向"),f:trend(t,el.scope,"女性向")})).filter(o=>o.tr);
+  const sorters={r:(a,b)=>b.tr.r-a.tr.r,d:(a,b)=>b.tr.d-a.tr.d,f:(a,b)=>a.tr.d-b.tr.d,jp:(a,b)=>((b.t.jp?b.t.jp[2]-b.t.jp[1]:-99)-(a.t.jp?a.t.jp[2]-a.t.jp[1]:-99))};
+  rows.sort(sorters[el.sort]||sorters.r);
+  const per=60,pg=pager(el,rows.length,per),showJp=el.scope==="anime";
+  h+=`<p class="note">占比 = 该年${el.scope==="narou_rank"?"季度榜上榜席位":"新"+SCOPES[el.scope]}中带该元素的比例。「男性向 / 女性向」两列是近三年在各自受众作品内的占比，差距大说明该元素有明显的性别倾向。${showJp?"「日本偏好」= 带该元素的动画，其日文维基浏览量在同年动画中的百分位均值，减去全球人气百分位均值；正值表示日本本土比海外更买账。":""}点击一行看走势图与代表作。</p>
+  <table><tr><th>元素</th><th>分类</th><th class="n">作品数</th><th>2018–2026</th><th class="n">18–20</th><th class="n">24–26</th><th class="n">变化</th><th class="n">男性向</th><th class="n">女性向</th>${showJp?`<th class="n">日本偏好</th>`:""}</tr>`;
+  for(const o of rows.slice((el.page-1)*per,el.page*per)){const t=o.t,open=el.open===t.i;
+    h+=`<tr class="click ${open?"open":""}" data-t="${t.i}"><td>${tagName(t)}</td><td class="sub">${esc(t.c||"")}</td><td class="n">${t.k[el.scope]?t.k[el.scope].reduce((a,b)=>a+b,0):t.t}</td><td>${spark(o.tr.a)}</td><td class="n">${pct(o.tr.e)}</td><td class="n">${pct(o.tr.r)}</td><td class="n">${delta(o.tr.d)}</td><td class="n">${o.m?pct(o.m.r):"–"}</td><td class="n">${o.f?pct(o.f.r):"–"}</td>${showJp?`<td class="n">${t.jp?delta(t.jp[2]-t.jp[1]):"–"}</td>`:""}</tr>`;
+    if(open)h+=`<tr><td colspan="${showJp?10:9}">${tagDetail(t)}</td></tr>`}
+  h+=`</table>${pg}`;
+  main.innerHTML=h;bindFilters(el,viewElements);bindPager(el,viewElements);
+  main.querySelectorAll("tr[data-t]").forEach(r=>r.onclick=()=>{const i=+r.dataset.t;el.open=el.open===i?null:i;viewElements()})}
+function tagDetail(t){
+  const ser=[["全部","var(--s1)"],["男性向","var(--s2)"],["女性向","var(--s3)"]].map(([a,c])=>({name:a,color:c,data:(t.y[el.scope][a]||Y.map(()=>0))}));
+  let right;
+  if(el.scope==="narou_rank"){const ns=D.novels.filter(n=>n[6].includes(t.i)).slice(0,8);
+    right=`<h2 style="margin-top:0">代表作<small>按なろう综合评分</small></h2><ul class="plain">${ns.map(n=>`<li>${esc(n[1])}<div class="sub">${esc(n[2])} · ${n[3]} · ${fmt(n[4])} pt · ${esc(n[5])}</div></li>`).join("")}</ul>`}
+  else{const ws=D.works.filter(w=>w[1]===el.scope&&w[15].includes(t.i)).slice(0,8);
+    right=`<h2 style="margin-top:0">代表作<small>按全球人气</small></h2><ul class="plain">${ws.map(w=>`<li>${esc(w[2]||w[3])} <span class="sub">${w[4]} · ${esc(w[11])} · 人气 ${fmt(w[8])}${w[10]?` · 日本维基 ${fmt(w[10])}`:""}</span></li>`).join("")}</ul>${t.jp?`<p class="note">带该元素的 ${t.jp[0]} 部动画：全球人气百分位均值 ${t.jp[1]}，日本维基浏览百分位均值 ${t.jp[2]}。</p>`:""}`}
+  return `<div class="detail"><div>${lineChart(ser)}<p class="note">各线为该受众范围内的占比（%）。${el.scope!=="narou_rank"?"2026 年含已公布档期的作品。":""}</p><button onclick="event.stopPropagation();addToCombo(${t.i})">加入组合审查</button></div><div>${right}</div></div>`}
+window.addToCombo=i=>{const t=TAG.get(i);cb.scope=t.s==="narou"?"narou":el.scope;if(!cb.sel.includes(i))cb.sel=cb.scope===cb._last?[...cb.sel,i]:[i];cb._last=cb.scope;location.hash="#combo"};
+
+/* ---------- 组合审查 ---------- */
+const cb={scope:"anime",sel:[],q:"",_last:"anime",aud:"全部"};
+function viewCombo(){
+  lip.innerHTML=[["anime","动画"],["manga","漫画"],["novel","轻小说"],["narou","なろう Web 小说"]].map(([k,l])=>`<a data-s="${k}" class="${cb.scope===k?"on":""}">${l}</a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{const was=cb.scope==="narou";cb.scope=a.dataset.s;if(was!==(cb.scope==="narou"))cb.sel=[];cb._last=cb.scope;viewCombo()});
+  const nar=cb.scope==="narou", src=nar?"narou":"anilist";
+  let pool=nar?D.novels.filter(n=>n[3]>=2018&&n[3]<=2026):D.works.filter(w=>w[1]===cb.scope&&w[4]>=2018&&w[4]<=2026);
+  if(cb.aud!=="全部")pool=pool.filter(x=>x[nar?5:11]===cb.aud);
+  const tg=x=>x[nar?6:15], yr=x=>x[nar?3:4];
+  const hit=pool.filter(x=>cb.sel.every(i=>tg(x).includes(i)));
+  const cand=cb.q?D.tags.filter(t=>t.s===src&&!cb.sel.includes(t.i)&&(t.z+t.n).toLowerCase().includes(cb.q.toLowerCase())).sort((a,b)=>b.t-a.t).slice(0,30):[];
+  let h=`<p class="note">把想做的短剧拆成几个元素（例如「恶役千金 + 复仇 + 学校」），看这个组合在日本${nar?" Web 小说":MED[cb.scope]}里有多少先例、表现如何、通常还搭配什么。先例多且表现好 = 已被验证的配方；先例少 = 蓝海或无人问津，需要结合「常见搭配」判断。</p>
+  <div class="filters" style="justify-content:flex-start"><input type="search" data-f="q" placeholder="搜索并添加元素（中/日/英）" value="${esc(cb.q)}" style="width:260px"><label>受众</label>${grp("aud",[["全部","全部"],["男性向","男性向"],["女性向","女性向"]],cb.aud)}</div>
+  ${cand.length?`<div class="chips">${cand.map(t=>`<span class="chip ghost" data-add="${t.i}">+ ${esc(t.z)} <span class="sub">${esc(t.d)}</span></span>`).join("")}</div>`:""}
+  <div class="chips">${cb.sel.map(i=>TAG.get(i)).map(t=>`<span class="chip sel" data-rm="${t.i}">${esc(t.z)} ×</span>`).join("")||`<span class="sub">尚未选择元素。可在上方搜索，或在「元素库」里点开某个元素后选「加入组合审查」。</span>`}</div>`;
+  if(cb.sel.length){
+    const byY=Y.map(y=>hit.filter(x=>yr(x)===y).length), allY=Y.map(y=>pool.filter(x=>yr(x)===y).length), mx=Math.max(...byY,1);
+    const auds=["男性向","女性向","未标注"].map(a=>[a,hit.filter(x=>x[nar?5:11]===a).length]);
+    const med=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null};
+    h+=`<div class="stats"><div class="stat"><b>${hit.length}</b><span>部先例（占同范围 ${pct(100*hit.length/Math.max(1,pool.length))}）</span></div>
+      ${nar?`<div class="stat"><b>${fmt(med(hit.map(x=>x[4])))}</b><span>综合评分中位数（全体 ${fmt(med(pool.map(x=>x[4])))}）</span></div>`
+          :`<div class="stat"><b>${med(hit.map(x=>x[13]))??"–"}</b><span>全球人气百分位中位数（全体 50）</span></div><div class="stat"><b>${med(hit.map(x=>x[14]))??"–"}</b><span>日本维基浏览百分位中位数</span></div><div class="stat"><b>${med(hit.map(x=>x[9]))??"–"}</b><span>评分中位数（全体 ${med(pool.map(x=>x[9]))}）</span></div>`}
+      <div class="stat"><b>${auds.map(a=>a[1]).join(" / ")}</b><span>男性向 / 女性向 / 未标注</span></div></div>
+    <div class="cols"><div><h2>每年先例数</h2><table>${Y.map((y,i)=>`<tr><td style="width:50px">${y}</td><td><span class="bar" style="width:${byY[i]/mx*260}px"></span> ${byY[i]} <span class="sub">/ ${allY[i]}</span></td></tr>`).join("")}</table></div>`;
+    const co=new Map();hit.forEach(x=>tg(x).forEach(i=>{if(!cb.sel.includes(i))co.set(i,(co.get(i)||0)+1)}));
+    const tot=new Map();pool.forEach(x=>tg(x).forEach(i=>tot.set(i,(tot.get(i)||0)+1)));
+    const cos=[...co].map(([i,n])=>({t:TAG.get(i),n,lift:(n/hit.length)/(tot.get(i)/pool.length)})).filter(o=>o.t&&o.t.d!=="受众"&&o.n>=Math.max(2,hit.length*0.08)).sort((a,b)=>b.lift-a.lift).slice(0,14);
+    h+=`<div><h2>常见搭配<small>倍数 = 在该组合里出现的频率 ÷ 平时的频率</small></h2><table><tr><th>元素</th><th>维度</th><th class="n">先例</th><th class="n">倍数</th><th></th></tr>${cos.map(o=>`<tr><td>${tagName(o.t)}</td><td class="sub">${o.t.d}</td><td class="n">${o.n}</td><td class="n">${o.lift.toFixed(1)}×</td><td><span class="chip ghost" data-add="${o.t.i}">+</span></td></tr>`).join("")}</table></div></div>
+    <h2>先例作品<small>前 30</small></h2>`;
+    h+=nar?`<table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th><th>简介</th></tr>${hit.slice(0,30).map(n=>`<tr><td style="min-width:260px">${esc(n[1])}</td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td><td class="sub">${esc(n[7])}…</td></tr>`).join("")}</table>`
+          :`<table>${WORK_HEAD}${hit.slice(0,30).map(workRow).join("")}</table>`}
+  main.innerHTML=h;bindFilters(cb,viewCombo);
+  main.querySelectorAll("[data-add]").forEach(c=>c.onclick=()=>{cb.sel.push(+c.dataset.add);cb.q="";viewCombo()});
+  main.querySelectorAll("[data-rm]").forEach(c=>c.onclick=()=>{cb.sel=cb.sel.filter(i=>i!==+c.dataset.rm);viewCombo()})}
+
+/* ---------- 作品 ---------- */
+const wk={medium:"anime",year:"",aud:"",q:"",sort:"8",page:1};
+function viewWorks(){
+  lip.innerHTML=Object.entries(MED).map(([k,l])=>`<a data-s="${k}" class="${wk.medium===k?"on":""}">${l} <span class="cnt">(${D.meta.media[k]})</span></a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{wk.medium=a.dataset.s;wk.page=1;viewWorks()});
+  const ql=wk.q.toLowerCase();
+  let rows=D.works.filter(w=>w[1]===wk.medium&&(!wk.year||w[4]==wk.year)&&(!wk.aud||w[11]===wk.aud)&&(!ql||((w[2]||"")+(w[3]||"")).toLowerCase().includes(ql)||w[15].some(i=>{const t=TAG.get(i);return t&&t.z.includes(wk.q)})));
+  const k=+wk.sort;rows.sort((a,b)=>(b[k]||0)-(a[k]||0));
+  const per=50,pg=pager(wk,rows.length,per);
+  main.innerHTML=`<div class="filters"><label>年份</label><select data-f="year"><option value="">全部</option>${Y.map(y=>`<option ${wk.year==y?"selected":""}>${y}</option>`).join("")}</select>
+    <label>受众</label>${grp("aud",[["","全部"],["男性向","男性向"],["女性向","女性向"],["未标注","未标注"]],wk.aud)}
+    <label>排序</label>${grp("sort",[["8","全球人气"],["10","日本维基浏览"],["9","评分"]],wk.sort)}
+    <input type="search" data-f="q" placeholder="搜索标题或标签" value="${esc(wk.q)}"></div>
+    <table>${WORK_HEAD}${rows.slice((wk.page-1)*per,wk.page*per).map(workRow).join("")}</table>${pg}`;
+  bindFilters(wk,viewWorks);bindPager(wk,viewWorks)}
+
+/* ---------- なろう ---------- */
+const nr={tab:"genre",q:"",aud:"",genre:"",page:1};
+function viewNarou(){
+  lip.innerHTML=[["genre","类型走势"],["list","作品"]].map(([k,l])=>`<a data-s="${k}" class="${nr.tab===k?"on":""}">${l}</a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{nr.tab=a.dataset.s;viewNarou()});
+  if(nr.tab==="genre"){
+    const gs=Object.entries(D.narouGenreYear).map(([g,a])=>({g,a,s:a.reduce((x,y)=>x+y,0)})).sort((a,b)=>b.s-a.s),mx=Math.max(...gs.flatMap(o=>o.a));
+    main.innerHTML=`<h2>各类型在季度榜的席位数<small>每年 4 个季度榜 × 前 300 名</small></h2><p class="note">小説家になろう是日本最大的 Web 小说站，「なろう系」动画、漫画、纵向漫画的大半原作出自这里。季度榜反映的是日本读者当下在追什么，比动画化早两到三年。</p>
+    <table class="heat"><tr><th>类型</th>${Y.map(y=>`<th class="n">${y}</th>`).join("")}</tr>${gs.map(o=>`<tr><td>${esc(o.g)}</td>${o.a.map(v=>`<td class="h" style="${heat(v,mx)}">${v}</td>`).join("")}</tr>`).join("")}</table>`;return}
+  const ql=nr.q.toLowerCase(),genres=[...new Set(D.novels.map(n=>n[2]))];
+  const rows=D.novels.filter(n=>(!nr.aud||n[5]===nr.aud)&&(!nr.genre||n[2]===nr.genre)&&(!ql||(n[1]+n[7]).toLowerCase().includes(ql)||n[6].some(i=>{const t=TAG.get(i);return t&&(t.z.includes(nr.q)||t.n.includes(nr.q))})));
+  const per=50,pg=pager(nr,rows.length,per);
+  main.innerHTML=`<div class="filters"><label>类型</label><select data-f="genre"><option value="">全部</option>${genres.map(g=>`<option ${nr.genre===g?"selected":""}>${esc(g)}</option>`).join("")}</select><label>受众</label>${grp("aud",[["","全部"],["男性向","男性向"],["女性向","女性向"]],nr.aud)}<input type="search" data-f="q" placeholder="搜索标题、简介或关键词" value="${esc(nr.q)}"></div>
+  <p class="note">综合评分最高的 5000 部（库内共 ${fmt(D.meta.counts.narou_novels)} 部，完整数据在 SQLite 里）。</p>
+  <table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th><th class="n">季度榜最高</th><th>关键词</th></tr>${rows.slice((nr.page-1)*per,nr.page*per).map(n=>`<tr><td style="min-width:280px">${esc(n[1])}<div class="sub">${esc(n[7])}…</div></td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td><td class="n">${n[8]??"–"}</td><td class="sub">${n[6].slice(0,8).map(i=>TAG.get(i)).filter(Boolean).map(t=>esc(t.z)).join(" · ")}</td></tr>`).join("")}</table>${pg}`;
+  bindFilters(nr,viewNarou);bindPager(nr,viewNarou)}
+
+/* ---------- 角色 ---------- */
+const ch={g:"",aud:"",q:"",page:1};
+function viewChars(){
+  lip.innerHTML=`<a class="on">人气角色 <span class="cnt">(前 ${D.chars.length})</span></a>`;
+  const rows=D.chars.filter(c=>(!ch.g||c[2]===ch.g)&&(!ch.aud||c[8]===ch.aud)&&(!ch.q||(c[0]+c[1]+c[6]).toLowerCase().includes(ch.q.toLowerCase())));
+  const per=50,pg=pager(ch,rows.length,per);
+  const split=a=>{const s=D.chars.filter(c=>!a||c[8]===a),f=s.filter(c=>c[2]==="Female").length,m=s.filter(c=>c[2]==="Male").length;return `${s.length} 人：女 ${pct(100*f/s.length)} · 男 ${pct(100*m/s.length)}`};
+  main.innerHTML=`<p class="note">2018 年以来作品中，AniList 用户收藏数最高的角色（全球用户口径，每部作品取前 5 名）。性别构成——全部 ${split("")}；男性向作品 ${split("男性向")}；女性向作品 ${split("女性向")}。角色人设属性的统计在「元素库 → 视觉小说角色」。</p>
+  <div class="filters"><label>性别</label>${grp("g",[["","全部"],["Female","女"],["Male","男"]],ch.g)}<label>作品受众</label>${grp("aud",[["","全部"],["男性向","男性向"],["女性向","女性向"]],ch.aud)}<input type="search" data-f="q" placeholder="搜索角色或作品" value="${esc(ch.q)}"></div>
+  <table><tr><th>角色</th><th>性别</th><th>年龄</th><th>定位</th><th class="n">收藏数</th><th>作品</th><th>作品受众</th></tr>${rows.slice((ch.page-1)*per,ch.page*per).map(c=>`<tr><td>${esc(c[0]||c[1])}<div class="ja">${esc(c[1])}</div></td><td>${c[2]==="Female"?"女":c[2]==="Male"?"男":esc(c[2]||"–")}</td><td>${esc(c[3]||"–")}</td><td>${c[4]==="MAIN"?"主角":"配角"}</td><td class="n">${fmt(c[5])}</td><td>${esc(c[6])}</td><td>${esc(c[8])}</td></tr>`).join("")}</table>${pg}`;
+  bindFilters(ch,viewChars);bindPager(ch,viewChars)}
+
+/* ---------- 榜单 ---------- */
+const rk={tab:"awards",award:"",year:"",platform:""};
+function viewRanks(){
+  lip.innerHTML=[["awards","日本奖项与年榜",D.awards.length],["platforms","电子漫画平台年榜",D.platforms.length],["facts","市场与短剧事实",D.facts.length]].map(([k,l,n])=>`<a data-s="${k}" class="${rk.tab===k?"on":""}">${l} <span class="cnt">(${n})</span></a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{rk.tab=a.dataset.s;viewRanks()});
+  const link=u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">来源</a>`:"";
+  if(rk.tab==="awards"){const aw=[...new Set(D.awards.map(a=>a[0]))];if(!rk.award)rk.award=aw[0];
+    const ys=[...new Set(D.awards.filter(a=>a[0]===rk.award).map(a=>a[2]))].sort((a,b)=>b-a);if(!ys.includes(+rk.year))rk.year=ys[0];
+    const rows=D.awards.filter(a=>a[0]===rk.award&&a[2]==rk.year);
+    main.innerHTML=`<div class="filters"><select data-f="award">${aw.map(a=>`<option ${rk.award===a?"selected":""}>${esc(a)}</option>`).join("")}</select>${grp("year",ys.map(y=>[y,y]),rk.year)}</div>
+    <p class="note">转录自日文维基百科对应条目。这些榜由日本读者、书店店员或网民投票产生，是日本本土口味最直接的记录。</p>
+    <table><tr><th>部门</th><th class="n">名次</th><th>作品 / 词条</th><th>作者</th><th>备注</th><th></th></tr>${rows.map(a=>`<tr><td>${esc(a[1])}</td><td class="n">${a[3]??"–"}</td><td>${esc(a[4])}</td><td>${esc(a[5]||"")}</td><td class="sub">${esc(a[6]||"")}</td><td>${link(a[7])}</td></tr>`).join("")}</table>`;
+    bindFilters(rk,viewRanks);return}
+  if(rk.tab==="platforms"){const ps=[...new Set(D.platforms.map(a=>a[0]))];if(!rk.platform)rk.platform=ps[0];
+    const rows=D.platforms.filter(a=>a[0]===rk.platform);
+    main.innerHTML=`<div class="filters">${grp("platform",ps.map(p=>[p,p]),rk.platform)}</div>
+    <p class="note">电子漫画平台的年榜是日本用户「为哪类故事付费」的信号，纵向漫画（Webtoon）与短剧的题材重合度最高。由公开报道与平台公告转录，各平台各年份覆盖不齐，名次口径见各条来源。</p>
+    <table><tr><th>榜单</th><th>分组</th><th class="n">年</th><th class="n">名次</th><th>作品</th><th>题材提示</th><th></th></tr>${rows.map(a=>`<tr><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td class="n">${a[3]}</td><td class="n">${a[4]??"–"}</td><td>${esc(a[5])}</td><td class="sub">${esc([a[6],a[7]].filter(Boolean).join(" ｜ "))}</td><td>${link(a[8])}</td></tr>`).join("")}</table>`;
+    bindFilters(rk,viewRanks);return}
+  const names={short_drama:"日本竖屏短剧",ai_anime_drama:"AI 动画短剧 / 漫剧",market:"市场规模",survey:"用户调查与平台趋势"};
+  main.innerHTML=Object.keys(names).map(k=>`<h2>${names[k]}</h2><ul class="plain">${D.facts.filter(f=>f[0]===k).map(f=>`<li>${esc(f[1])} <span class="sub">${f[2]||""} · ${esc(f[3])} · ${link(f[4])}</span></li>`).join("")}</ul>`).join("")}
+
+/* ---------- 说明 ---------- */
+function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;const c=D.meta.counts;
+  const kbN=(D.kb||[]).length,kbG=g=>(D.kb||[]).filter(e=>e.g===g).length;
+  main.innerHTML=`<div class="cols"><div>
+  <h2>知识库条目怎么写出来的</h2><ul class="plain">
+  <li><b>共 ${kbN} 条</b>，覆盖题材、世界观、角色原型、剧情套路。概念表由库内三个来源（AniList 标签、なろう关键词、VNDB 角色属性）合并同义项，再补上类型学术语（なろう系、セカイ系、ざまぁ 等）得到。</li>
+  <li><b>另有 ${(D.kb||[]).filter(e=>(e.media||[]).length).length} 条按媒介追加</b>：漫画（分镜、漫符、连载制度等）、游戏（视觉小说、好感度、多结局、抽卡等）、日剧（月九、晨间剧、各类型剧等）和各媒介通用的叙事技法（伏笔、悬念结尾、反转等）。这批概念清单是人工拟定的，不来自标签统计，所以没有库内走势数据；用列表上方的「媒介」筛选查看。</li>
+  <li><b>取材来源：</b>萌娘百科、同人用語の基礎知識、日文维基百科的概念条目与类型学总论条目、AniList 与 VNDB 的属性定义、pixiv 同名标签的作品量与共现标签。</li>
+  <li><b>事实与分析分开。</b>定义、起源演变、构成要素、典型结构、变体、常见搭配、代表作只写来源原文里有的内容；「受众诉求、雷点、短剧适配」是结合库内数据做的分析，页面上用灰底单独标出，不是来源原文。</li>
+  <li><b>依据分三级：</b>「有百科原文依据」${kbG("百科")} 条（有百科条目正文可依）；「仅属性定义」${kbG("定义")} 条（只有标签库的一两句定义，写得短）；「通识」${kbG("通识")} 条（来源里没有可用内容，按通行理解写，使用前请核对）。</li>
+  <li><b>条目由模型撰写，未经人工逐条校对。</b>日文名、别名有少量是离线翻译；萌娘百科存在同名异义条目，已要求撰写时丢弃，但不保证没有漏网。每条末尾附来源链接，可点开核对。</li>
+  <li><b>未纳入：</b>pixiv 百科事典、niconico 大百科、TV Tropes、アニヲタWiki 拒绝脚本访问，没有绕过。</li></ul>
+  <h2>数据从哪来</h2><ul class="plain">
+  <li><b>AniList</b>（GraphQL API）：2018 年以来日本原产的动画 ${D.meta.media.anime} 部、漫画 ${D.meta.media.manga} 部、轻小说 ${D.meta.media.novel} 部，按人气从高到低抓取。带社区标注的题材标签（每个标签有 0–100 的相关度）、评分、收藏人数、主要角色。</li>
+  <li><b>小説家になろう</b>（官方 API）：2018 年 1 月至今每个季度榜的前 300 名，加各类型累计评分前 500，共 ${fmt(c.narou_novels)} 部，含作者自填关键词与简介。</li>
+  <li><b>日文维基百科浏览量</b>（Wikimedia Pageviews API）：${D.meta.jawiki_linked} 部作品对上了日文维基条目，取 2018 年以来的浏览量。</li>
+  <li><b>VNDB</b>：2018 年以来日本原创视觉小说的 ${fmt(c.vn_chars)} 个角色及其人设属性。</li>
+  <li><b>日文维基百科榜单条目</b>：${c.awards} 条奖项与年榜记录。</li>
+  <li><b>平台年榜与行业报道</b>：${c.platform_rankings} 条电子漫画平台年榜、${c.market_facts} 条市场事实，每条附来源链接。</li></ul>
+  <h2>四个维度怎么分</h2><p class="note" style="max-width:none">题材（讲什么类型的故事）、世界观（故事发生在什么样的世界和场景）、角色（主角是谁、有什么属性）、套路（推动剧情的装置与关系模式）。AniList 的标签和なろう的高频关键词由人工逐个归类并给出中文名；なろう的低频关键词归在「未分类」，保留日文原词。</p>
+  </div><div>
+  <h2>读数时要知道的</h2><ul class="plain">
+  <li><b>AniList 是全球用户。</b>它的人气和收藏数偏向海外观众；标签本身描述的是作品内容，不受此影响。要看日本本土的反应，用「日本维基浏览」和なろう、榜单数据。</li>
+  <li><b>日本维基浏览量是系列级。</b>多季动画共用一个条目，续作会继承整个系列的浏览量；条目浏览量也受新闻事件影响。约 ${Math.round(100*D.meta.jawiki_linked/c.works)}% 的作品对上了条目。</li>
+  <li><b>男性向 / 女性向是规则推断。</b>AniList：带少女向、女性向、BL、逆后宫、恶役千金标签记为女性向；带少年向、青年向、后宫标签或卖肉类型记为男性向；其余未标注（超过一半）。なろう：关键词含「女主人公」或属于异世界恋爱类型记为女性向；含「男主人公」「ハーレム」记为男性向。</li>
+  <li><b>占比的分母是抓到的作品。</b>动画抓到收藏人数约 270 以上，漫画受接口上限只取人气最高的 5000 部（约 630 以上），轻小说取前 500 部，冷门作品不在内。2026 年的动画包含已公布档期的作品，漫画和轻小说的近两年数量偏少（新作还没积累到足够人气）。</li>
+  <li><b>なろう已删除的作品</b>取不到详情，不计入占比的分母。</li>
+  <li><b>没有直接的短剧收视数据。</b>日本竖屏短剧平台不公开作品级数据，库里只有行业报道中的零散事实。本库回答的是「日本二次元受众喜欢什么故事元素」，是否适合短剧形态还要自行判断。</li>
+  <li>pixiv 百科与 niconico 大百科拒绝脚本访问，未纳入。</li></ul></div></div>`}
+
+/* ---------- 知识库 ---------- */
+const kb={dim:"",q:"",id:null,g:"",sort:"w",m:""};
+const KB=D.kb||[], KBN=new Map();KB.forEach(e=>{KBN.set(e.zh,e);(e.alias||[]).forEach(a=>KBN.has(a)||KBN.set(a,e));if(e.ja)KBN.has(e.ja)||KBN.set(e.ja,e)});
+const GL={"百科":"有百科原文依据","定义":"仅有属性定义为依据","通识":"无来源，按通识写"};
+function kbLink(n){const e=KBN.get(n)||KBN.get(String(n).replace(/[（(].*$/,""));return e?`<a data-kb="${e.id}">${esc(n)}</a>`:esc(n)}
+function viewKB(){
+  if(!KB.length){lip.innerHTML="";main.innerHTML=`<p class="note">知识库条目尚未生成。</p>`;return}
+  const dims=["",...DIMS,"技法"];
+  lip.innerHTML=dims.map(d=>`<a data-d="${d}" class="${kb.dim===d?"on":""}">${d||"全部"} <span class="cnt">(${KB.filter(e=>!d||e.dims.includes(d)).length})</span></a>`).join("");
+  lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{kb.dim=a.dataset.d;viewKB()});
+  const ql=kb.q.toLowerCase();
+  let list=KB.filter(e=>(!kb.dim||e.dims.includes(kb.dim))&&(!kb.g||e.g===kb.g)&&(!kb.m||(e.media||[]).includes(kb.m))&&(!ql||[e.zh,e.ja,e.en,...(e.alias||[]),e.def].join(" ").toLowerCase().includes(ql)));
+  if(kb.sort==="p")list=[...list].sort((a,b)=>((b.pi||0)+(b.pn||0))-((a.pi||0)+(a.pn||0)));
+  if(!list.find(e=>e.id===kb.id))kb.id=list.length?list[0].id:null;
+  const e=KB.find(x=>x.id===kb.id);
+  let h=`<div class="filters"><label>媒介</label>${grp("m",[["","全部"],["漫画","漫画"],["游戏","游戏"],["日剧","日剧"],["通用","通用技法"]],kb.m)}<label>依据</label>${grp("g",[["","全部"],["百科","百科原文"],["定义","属性定义"],["通识","通识"]],kb.g)}<label>排序</label>${grp("sort",[["w","库内作品量"],["p","pixiv 作品量"]],kb.sort)}<input type="search" data-f="q" placeholder="搜索条目（中/日/英、别名、定义）" value="${esc(kb.q)}"></div>
+  <div class="kb"><div class="kb-list">${list.map(x=>`<a data-kb="${x.id}" class="${x.id===kb.id?"on":""}">${esc(x.zh)} <span class="ja">${esc(x.ja||"")}</span><div class="sub">${[...x.dims,...(x.media||[])].join(" · ")}${x.tier==="A"?"":" · 简"}</div></a>`).join("")||`<p class="note">没有匹配的条目。</p>`}</div><div class="entry">${e?entryHtml(e):""}</div></div>`;
+  main.innerHTML=h;bindFilters(kb,viewKB);
+  main.querySelectorAll("[data-kb]").forEach(a=>a.onclick=()=>{kb.id=a.dataset.kb;if(!list.find(x=>x.id===kb.id)){kb.q="";kb.dim="";kb.g="";kb.m=""}viewKB();const on=main.querySelector(".kb-list a.on");on&&on.scrollIntoView({block:"nearest"});scrollTo(0,0)})}
+function entryHtml(e){
+  const li=a=>a&&a.length?a.map(x=>`<li>${esc(x)}</li>`).join(""):"";
+  const sec=(t,body)=>body?`<h3>${t}</h3>${body}`:"";
+  const tg=e.tags.map(i=>TAG.get(i)).filter(Boolean);
+  let data="";
+  for(const t of tg){for(const sc of Object.keys(t.y||{})){const tr=trend(t,sc);if(!tr)continue;const f=trend(t,sc,"女性向"),m=trend(t,sc,"男性向");
+    data+=`<tr><td>${SCOPES[sc]} <span class="ja">${esc(t.n)}</span></td><td>${spark(tr.a)}</td><td class="n">${pct(tr.e)}</td><td class="n">${pct(tr.r)}</td><td class="n">${delta(tr.d)}</td><td class="n">${m?pct(m.r):"–"}</td><td class="n">${f?pct(f.r):"–"}</td></tr>`}
+    if(t.v)data+=`<tr><td>视觉小说角色 <span class="ja">${esc(t.n)}</span></td><td colspan="6" class="sub">${Object.entries(t.v).map(([k,v])=>`${k} ${pct(v[1])}`).join(" ｜ ")}</td></tr>`}
+  const ids=new Set(e.tags), aw=D.works.filter(w=>w[1]==="anime"&&w[15].some(i=>ids.has(i))).slice(0,8), nv=D.novels.filter(n=>n[6].some(i=>ids.has(i))).slice(0,6);
+  return `<h1>${esc(e.zh)}</h1><div class="names">${[e.ja,e.en].filter(Boolean).map(esc).join(" / ")}${e.alias&&e.alias.length?` ｜ 别名：${e.alias.map(esc).join("、")}`:""}</div>
+  <div class="chips">${[...e.dims,...(e.media||[])].map(d=>`<span class="dim-tag">${d}</span>`).join("")}<span class="dim-tag" title="${GL[e.g]||""}">${GL[e.g]||esc(e.g||"")}</span>${e.pi!=null||e.pn!=null?`<span class="dim-tag">pixiv 同名标签：插画 ${fmt(e.pi)} · 小说 ${fmt(e.pn)}</span>`:""}</div>
+  <p class="lead">${esc(e.def)}</p>
+  ${e.parents.length||e.related.length?`<p class="rel sub">${e.parents.length?`上位：${e.parents.map(kbLink).join("、")}　`:""}${e.related.length?`相关：${e.related.map(kbLink).join("、")}`:""}</p>`:""}
+  ${sec("起源与演变",e.origin?`<p>${esc(e.origin)}</p>`:"")}
+  ${sec("构成要素",e.elements.length?`<ul>${li(e.elements)}</ul>`:"")}
+  ${sec(e.dims[0]==="技法"?"怎么用（做法与步骤）":e.dims.includes("角色")&&!e.dims.includes("题材")&&!e.dims.includes("套路")?"典型登场方式与角色弧光":e.dims[0]==="世界观"?"设定规则与常见舞台装置":"典型剧情结构",e.structure.length?`<ol>${li(e.structure)}</ol>`:"")}
+  ${sec("变体",e.variants.length?`<ul>${li(e.variants)}</ul>`:"")}
+  ${sec("常见搭配",e.combos.length?`<p class="rel">${e.combos.map(kbLink).join("、")}</p>`:"")}
+  ${sec("来源提到的代表作",e.works.length?`<p>${e.works.map(esc).join("、")}</p>`:"")}
+  ${sec("库内数据",data?`<table><tr><th>范围</th><th>2018–2026</th><th class="n">18–20</th><th class="n">24–26</th><th class="n">变化</th><th class="n">男性向</th><th class="n">女性向</th></tr>${data}</table>`:"")}
+  ${sec("库内代表作",(aw.length?`<p><span class="sub">动画（按全球人气）</span> ${aw.map(w=>`${esc(w[2]||w[3])}<span class="sub">(${w[4]})</span>`).join("、")}</p>`:"")+(nv.length?`<p><span class="sub">なろう（按综合评分）</span> ${nv.map(n=>esc(n[1])).join("、")}</p>`:""))}
+  <div class="analysis"><h3>以下为分析（不是来源原文）</h3>${e.appeal?`<p><b>受众诉求</b>　${esc(e.appeal)}</p>`:""}${e.pitfalls?`<p><b>雷点与疲劳点</b>　${esc(e.pitfalls)}</p>`:""}${e.sd?`<p><b>短剧适配</b>　${esc(e.sd)}</p>`:""}</div>
+  ${sec("来源",e.src.length?`<ul>${e.src.map(x=>`<li>${esc(x.name||"")}${x.title?`「${esc(x.title)}」`:""} ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">链接</a>`:""}</li>`).join("")}</ul>`:`<p class="sub">无外部来源。</p>`)}`}
+
+/* ---------- 路由 ---------- */
+const VIEWS=[["kb","知识库",viewKB],["overview","趋势",viewOverview],["elements","元素库",viewElements],["combo","组合审查",viewCombo],["works","作品",viewWorks],["narou","なろう",viewNarou],["chars","角色",viewChars],["ranks","榜单",viewRanks],["about","说明",viewAbout]];
+function route(){const k=(location.hash||"#kb").slice(1),v=VIEWS.find(x=>x[0]===k)||VIEWS[0];
+  $("#nav").innerHTML=VIEWS.map(x=>`<a href="#${x[0]}" class="${x===v?"on":""}">${x[1]}</a>`).join("");tip.style.display="none";v[2]()}
+$("#gen").textContent=` 数据截至 ${D.meta.generated}。`;$("#foot").textContent="本地静态页 · 数据文件 data.js";
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
