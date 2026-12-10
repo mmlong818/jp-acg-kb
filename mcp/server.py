@@ -1,0 +1,236 @@
+"""日本二次元类型学知识库 MCP 服务器（stdio，纯 Python 标准库，Python 3.9+）。
+
+数据：优先读仓库里的 web/data.js；单独拷走本文件使用时，从公开网页下载 data.js 并缓存。
+用法见仓库 README「作为 MCP 使用」一节。许可：CC BY-NC 4.0（不可商用，转载署名）。
+"""
+import json, os, re, sys, tempfile, time, urllib.request
+
+REMOTE = "https://mmlong818.github.io/jp-acg-kb/data.js"
+LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data.js")
+CACHE = os.path.join(tempfile.gettempdir(), "jp-acg-kb-data.js")
+ATTRIBUTION = "来源：日本二次元类型学知识库 https://github.com/mmlong818/jp-acg-kb （CC BY-NC 4.0，转载请署名，不可商用）"
+GL = {"百科": "依据百科原文", "定义": "仅依据属性定义", "通识": "无来源原文，按通识撰写，需核对"}
+PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
+
+
+def load():
+    path = os.environ.get("JP_ACG_KB_DATA") or (LOCAL if os.path.exists(LOCAL) else CACHE)
+    if path == CACHE and (not os.path.exists(CACHE) or time.time() - os.path.getmtime(CACHE) > 7 * 86400):
+        req = urllib.request.Request(REMOTE, headers={"User-Agent": "jp-acg-kb-mcp/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+        with open(CACHE, "wb") as f:
+            f.write(data)
+    with open(path, encoding="utf-8") as f:
+        s = f.read().strip()
+    return json.loads(s[s.index("=") + 1:].rstrip(";"))
+
+
+DB = None
+
+
+def db():
+    global DB
+    if DB is None:
+        DB = load()
+        DB["_byid"] = {e["id"]: e for e in DB["kb"]}
+        DB["_byname"] = {}
+        for e in DB["kb"]:
+            for n in [e["zh"], e["ja"], e["en"], *e["alias"]]:
+                if n:
+                    DB["_byname"].setdefault(norm(n), e)
+    return DB
+
+
+def norm(s):
+    return re.sub(r"[\s・·、，,。.「」『』()（）\-_/]", "", str(s)).lower()
+
+
+def find(key):
+    d = db()
+    return d["_byid"].get(str(key).strip()) or d["_byname"].get(norm(key))
+
+
+def score(e, q):
+    names = [e["zh"], e["ja"], e["en"], *e["alias"]]
+    if any(norm(n) == q for n in names if n):
+        return 100
+    if any(q in norm(n) for n in names if n):
+        return 60
+    if q in norm(e["def"]):
+        return 30
+    body = " ".join([e.get("origin") or "", *e["elements"], *e["structure"], *e["variants"], e.get("appeal") or "", e.get("sd") or ""])
+    return 10 if q in norm(body) else 0
+
+
+def brief(e):
+    return {"id": e["id"], "名称": e["zh"], "日文": e["ja"], "维度": e["dims"], "媒介": e["media"], "依据": e["g"], "定义": e["def"]}
+
+
+def md(e, full=True):
+    L = [f"## {e['zh']}（{e['id']}）", " / ".join(x for x in [e["ja"], e["en"]] if x)]
+    if e["alias"]:
+        L.append("别名：" + "、".join(e["alias"]))
+    L.append(f"维度：{'/'.join(e['dims'])}" + (f"　媒介：{'/'.join(e['media'])}" if e["media"] else "") + f"　依据：{GL.get(e['g'], e['g'])}")
+    L.append("\n**定义**　" + e["def"])
+    secs = [("起源与演变", e.get("origin")), ("构成要素", e["elements"]), ("结构 / 用法", e["structure"]), ("变体", e["variants"]),
+            ("常见组合", e["combos"]), ("代表作", e["works"])] if full else [("构成要素", e["elements"]), ("结构 / 用法", e["structure"])]
+    secs += [("受众为什么喜欢（分析）", e.get("appeal")), ("常见雷区（分析）", e.get("pitfalls")), ("短剧适配（分析）", e.get("sd"))]
+    for title, v in secs:
+        if not v:
+            continue
+        L.append(f"\n**{title}**")
+        L.append("\n".join("- " + x for x in v) if isinstance(v, list) else v)
+    if full:
+        if e["parents"] or e["related"]:
+            L.append("\n上位：" + "、".join(e["parents"]) + "　相关：" + "、".join(e["related"]))
+        if e["src"]:
+            L.append("\n来源：" + "；".join(f"{s['name']}「{s['title']}」{s.get('url', '')}" for s in e["src"]))
+    return "\n".join(L)
+
+
+def t_search(query="", dim="", media="", tier="", limit=10):
+    d, q = db(), norm(query)
+    rows = []
+    for e in d["kb"]:
+        if dim and dim not in e["dims"] or media and media not in e["media"] or tier and e["tier"] != tier:
+            continue
+        s = score(e, q) if q else 1
+        if s:
+            rows.append((s, e))
+    rows.sort(key=lambda x: -x[0])
+    limit = max(1, min(int(limit or 10), 50))
+    return {"total": len(rows), "results": [brief(e) for _, e in rows[:limit]],
+            "hint": "用 kb_get 看全文，用 kb_context 打包多个条目给剧本创作"}
+
+
+def t_get(key):
+    e = find(key)
+    if not e:
+        alt = t_search(key, limit=5)["results"]
+        return f"没有找到「{key}」。相近条目：" + "、".join(f"{r['名称']}（{r['id']}）" for r in alt) if alt else f"没有找到「{key}」。"
+    return md(e) + "\n\n" + ATTRIBUTION
+
+
+def t_context(keys, brief_mode=True):
+    out, miss = [], []
+    for k in keys[:12]:
+        e = find(k)
+        (out.append(md(e, full=not brief_mode)) if e else miss.append(k))
+    head = "# 创作参考（日本二次元类型学知识库）\n事实项来自所列来源；标「分析」的段落是编者归纳，可作为创作建议。"
+    tail = ("\n\n未找到：" + "、".join(miss) if miss else "") + "\n\n" + ATTRIBUTION
+    return head + "\n\n" + "\n\n".join(out) + tail
+
+
+def t_dims():
+    d = db()
+    dims, media = {}, {}
+    for e in d["kb"]:
+        for x in e["dims"]:
+            dims[x] = dims.get(x, 0) + 1
+        for x in e["media"]:
+            media[x] = media.get(x, 0) + 1
+    return {"条目数": len(d["kb"]), "维度": dims, "媒介": media, "依据等级": GL, "档位": {"A": "深写", "B": "简写"}}
+
+
+def t_trend(name):
+    d, q = db(), norm(name)
+    hits = [t for t in d["tags"] if q in (norm(t["z"] or ""), norm(t["n"]))] or [t for t in d["tags"] if q in norm(t["z"] or "") or q in norm(t["n"])]
+    if not hits:
+        return f"没有找到标签「{name}」。"
+    years = d["meta"]["years"]
+    res = []
+    for t in hits[:5]:
+        r = {"标签": t["z"], "原名": t["n"], "来源": t["s"], "维度": t["d"], "作品数": t["t"], "说明": "数值为该年带此标签作品占比（%）"}
+        for scope, auds in t["y"].items():
+            r[scope] = {aud: dict(zip(years, v)) for aud, v in auds.items()}
+        if t.get("jp"):
+            r["日本偏好"] = {"动画数": t["jp"][0], "全球人气百分位均值": t["jp"][1], "日文维基浏览百分位均值": t["jp"][2]}
+        if t.get("v"):
+            r["视觉小说角色"] = {aud: {"角色数": v[0], "占比%": v[1]} for aud, v in t["v"].items()}
+        res.append(r)
+    return res
+
+
+def t_facts(query="", limit=20):
+    d, q = db(), norm(query)
+    hit = lambda *xs: not q or any(q in norm(x) for x in xs if x)
+    facts = [{"主题": f[0], "事实": f[1], "年": f[2], "来源": f[3], "链接": f[4]} for f in d["facts"] if hit(f[0], f[1])]
+    plat = [{"平台": p[0], "榜单": p[1], "分组": p[2], "年": p[3], "名次": p[4], "作品": p[5], "题材提示": p[7], "链接": p[8]}
+            for p in d["platforms"] if hit(p[0], p[5], p[7])]
+    aw = [{"奖项": a[0], "部门": a[1], "年": a[2], "名次": a[3], "作品": a[4], "作者": a[5]} for a in d["awards"] if hit(a[0], a[4], a[5])]
+    n = max(1, min(int(limit or 20), 100))
+    return {"市场事实": facts[:n], "平台年榜": plat[:n], "奖项榜单": aw[:n]}
+
+
+S = lambda **p: {"type": "object", "properties": p}
+TOOLS = [
+    {"name": "kb_search", "description": "搜索日本二次元类型学知识库（题材、世界观、角色属性、剧情套路、技法等 828 条）。query 可用中文、日文或英文；可按维度、媒介、档位筛选。返回条目摘要。",
+     "inputSchema": S(query={"type": "string", "description": "关键词，如 恶役千金 / 悪役令嬢 / tsundere；留空则按热度列出"},
+                      dim={"type": "string", "description": "维度，如 题材、世界观、角色、关系、剧情、风格、技法；kb_dimensions 可列出全部"},
+                      media={"type": "string", "enum": ["", "漫画", "游戏", "日剧", "通用"]},
+                      tier={"type": "string", "enum": ["", "A", "B"]},
+                      limit={"type": "integer", "default": 10, "maximum": 50})},
+    {"name": "kb_get", "description": "按 id（如 k001）或名称（中/日/英/别名）读取一个条目全文：定义、起源、构成要素、结构、变体、组合、代表作、受众喜好分析、雷区、短剧适配、来源链接。",
+     "inputSchema": {**S(key={"type": "string"}), "required": ["key"]}},
+    {"name": "kb_context", "description": "把多个条目打包成一份给剧本创作用的参考（最多 12 个），适合直接放进写剧本的上下文。brief=true 时只保留定义、要素、结构、喜好、雷区、短剧适配。",
+     "inputSchema": {**S(keys={"type": "array", "items": {"type": "string"}, "description": "条目 id 或名称"},
+                         brief={"type": "boolean", "default": True}), "required": ["keys"]}},
+    {"name": "kb_dimensions", "description": "列出知识库的维度、媒介、依据等级及各自条目数。", "inputSchema": S()},
+    {"name": "trend_tag", "description": "查询某个题材 / 属性标签 2018 年以来在动画、漫画、なろう小说中的逐年占比（分男性向 / 女性向），以及日本本土偏好指标。",
+     "inputSchema": {**S(name={"type": "string", "description": "标签中文名或原名，如 异世界 / Isekai / 悪役令嬢"}), "required": ["name"]}},
+    {"name": "market_facts", "description": "检索日本短剧 / AI 动画市场事实、各漫画平台年榜、漫画与轻小说奖项榜单，每条带来源链接。",
+     "inputSchema": S(query={"type": "string"}, limit={"type": "integer", "default": 20})},
+]
+CALL = {"kb_search": t_search, "kb_get": t_get, "kb_context": lambda keys, brief=True: t_context(keys, brief),
+        "kb_dimensions": t_dims, "trend_tag": t_trend, "market_facts": t_facts}
+
+
+def handle(m):
+    mid, method, p = m.get("id"), m.get("method"), m.get("params") or {}
+    if method == "initialize":
+        v = p.get("protocolVersion")
+        return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}},
+                "serverInfo": {"name": "jp-acg-kb", "version": "1.0.0"},
+                "instructions": "日本二次元类型学知识库：先 kb_search 找条目，再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
+    if method == "ping":
+        return {}
+    if method == "tools/list":
+        return {"tools": TOOLS}
+    if method == "tools/call":
+        fn = CALL.get(p.get("name"))
+        if not fn:
+            raise LookupError(f"unknown tool {p.get('name')}")
+        try:
+            r = fn(**(p.get("arguments") or {}))
+            text = r if isinstance(r, str) else json.dumps(r, ensure_ascii=False, indent=1)
+            return {"content": [{"type": "text", "text": text}], "isError": False}
+        except Exception as ex:
+            return {"content": [{"type": "text", "text": f"{type(ex).__name__}: {ex}"}], "isError": True}
+    raise LookupError(f"method not found: {method}")
+
+
+def main():
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        try:
+            m = json.loads(line)
+        except ValueError:
+            continue
+        if "id" not in m:          # 通知，无需回复
+            continue
+        try:
+            resp = {"jsonrpc": "2.0", "id": m["id"], "result": handle(m)}
+        except LookupError as ex:
+            resp = {"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32601, "message": str(ex)}}
+        except Exception as ex:
+            resp = {"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32603, "message": f"{type(ex).__name__}: {ex}"}}
+        sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
+        sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

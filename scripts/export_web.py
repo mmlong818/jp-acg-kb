@@ -68,8 +68,9 @@ ntags = defaultdict(list)
 for code, tid in q("SELECT ncode, tag_id FROM narou_novel_tags"):
     ntags[code].append(tid)
 best = dict(q("SELECT ncode, MIN(rank) FROM narou_rank GROUP BY 1"))
-N = [[c, t, g, fy, gp, a, ntags[c], (s or "").replace("\n", " ")[:90], best.get(c)]
-     for c, t, g, fy, gp, a, s in q("""SELECT ncode,title,genre_zh,first_year,global_point,audience,synopsis
+# 作者原文简介不导出（版权归作者），网页改为链接到作品页
+N = [[c, t, g, fy, gp, a, ntags[c], best.get(c)]
+     for c, t, g, fy, gp, a in q("""SELECT ncode,title,genre_zh,first_year,global_point,audience
                                        FROM narou_novels ORDER BY global_point DESC LIMIT 5000""")]
 genre_year = defaultdict(lambda: [0] * len(YEARS))
 for g, y, n in q("""SELECT n.genre_zh, r.year, COUNT(*) FROM narou_rank r JOIN narou_novels n ON n.ncode=r.ncode GROUP BY 1,2"""):

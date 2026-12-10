@@ -96,7 +96,7 @@ ul.plain{list-style:none;padding:0;margin:0} ul.plain li{border-bottom:1px solid
 <div class="lip"><div class="wrap" id="lip"></div></div>
 <div class="wrap">
   <main id="main"></main>
-  <footer><div>知识库取材：萌娘百科、同人用語の基礎知識、日文维基百科、pixiv 标签。统计数据来源：AniList、小説家になろう API、Wikimedia Pageviews（日文维基）、VNDB、日文维基百科榜单条目、各平台公开年榜报道。口径与局限见「说明」。</div><div id="foot"></div></footer>
+  <footer><div>知识库取材：萌娘百科、同人用語の基礎知識、日文维基百科、pixiv 标签。统计数据来源：AniList、小説家になろう API、Wikimedia Pageviews（日文维基）、VNDB、日文维基百科榜单条目、各平台公开年榜报道。口径与局限见「说明」。<br>许可：<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC 4.0</a>，转载请署名并附 <a href="https://github.com/mmlong818/jp-acg-kb" target="_blank" rel="noopener">仓库链接</a>，不可商用；也可作为 MCP 服务器接入 AI 客户端（见仓库 README）。</div><div id="foot"></div></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
@@ -104,6 +104,7 @@ ul.plain{list-style:none;padding:0;margin:0} ul.plain li{border-bottom:1px solid
 "use strict";
 const D=window.DB, Y=D.meta.years, $=s=>document.querySelector(s), main=$("#main"), lip=$("#lip"), tip=$("#tip");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nlink=n=>`<a href="https://ncode.syosetu.com/${esc(n[0].toLowerCase())}/" target="_blank" rel="noopener">${esc(n[1])}</a>`;
 const fmt=n=>n==null?"–":n>=1e8?(n/1e8).toFixed(1)+"亿":n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"万":String(n);
 const pct=v=>v==null?"–":(v>=10?v.toFixed(0):v.toFixed(1))+"%";
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -206,7 +207,7 @@ function tagDetail(t){
   const ser=[["全部","var(--s1)"],["男性向","var(--s2)"],["女性向","var(--s3)"]].map(([a,c])=>({name:a,color:c,data:(t.y[el.scope][a]||Y.map(()=>0))}));
   let right;
   if(el.scope==="narou_rank"){const ns=D.novels.filter(n=>n[6].includes(t.i)).slice(0,8);
-    right=`<h2 style="margin-top:0">代表作<small>按なろう综合评分</small></h2><ul class="plain">${ns.map(n=>`<li>${esc(n[1])}<div class="sub">${esc(n[2])} · ${n[3]} · ${fmt(n[4])} pt · ${esc(n[5])}</div></li>`).join("")}</ul>`}
+    right=`<h2 style="margin-top:0">代表作<small>按なろう综合评分</small></h2><ul class="plain">${ns.map(n=>`<li>${nlink(n)}<div class="sub">${esc(n[2])} · ${n[3]} · ${fmt(n[4])} pt · ${esc(n[5])}</div></li>`).join("")}</ul>`}
   else{const ws=D.works.filter(w=>w[1]===el.scope&&w[15].includes(t.i)).slice(0,8);
     right=`<h2 style="margin-top:0">代表作<small>按全球人气</small></h2><ul class="plain">${ws.map(w=>`<li>${esc(w[2]||w[3])} <span class="sub">${w[4]} · ${esc(w[11])} · 人气 ${fmt(w[8])}${w[10]?` · 日本维基 ${fmt(w[10])}`:""}</span></li>`).join("")}</ul>${t.jp?`<p class="note">带该元素的 ${t.jp[0]} 部动画：全球人气百分位均值 ${t.jp[1]}，日本维基浏览百分位均值 ${t.jp[2]}。</p>`:""}`}
   return `<div class="detail"><div>${lineChart(ser)}<p class="note">各线为该受众范围内的占比（%）。${el.scope!=="narou_rank"?"2026 年含已公布档期的作品。":""}</p><button onclick="event.stopPropagation();addToCombo(${t.i})">加入组合审查</button></div><div>${right}</div></div>`}
@@ -241,7 +242,7 @@ function viewCombo(){
     const cos=[...co].map(([i,n])=>({t:TAG.get(i),n,lift:(n/hit.length)/(tot.get(i)/pool.length)})).filter(o=>o.t&&o.t.d!=="受众"&&o.n>=Math.max(2,hit.length*0.08)).sort((a,b)=>b.lift-a.lift).slice(0,14);
     h+=`<div><h2>常见搭配<small>倍数 = 在该组合里出现的频率 ÷ 平时的频率</small></h2><table><tr><th>元素</th><th>维度</th><th class="n">先例</th><th class="n">倍数</th><th></th></tr>${cos.map(o=>`<tr><td>${tagName(o.t)}</td><td class="sub">${o.t.d}</td><td class="n">${o.n}</td><td class="n">${o.lift.toFixed(1)}×</td><td><span class="chip ghost" data-add="${o.t.i}">+</span></td></tr>`).join("")}</table></div></div>
     <h2>先例作品<small>前 30</small></h2>`;
-    h+=nar?`<table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th><th>简介</th></tr>${hit.slice(0,30).map(n=>`<tr><td style="min-width:260px">${esc(n[1])}</td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td><td class="sub">${esc(n[7])}…</td></tr>`).join("")}</table>`
+    h+=nar?`<table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th></tr>${hit.slice(0,30).map(n=>`<tr><td style="min-width:260px">${nlink(n)}</td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td></tr>`).join("")}</table>`
           :`<table>${WORK_HEAD}${hit.slice(0,30).map(workRow).join("")}</table>`}
   main.innerHTML=h;bindFilters(cb,viewCombo);
   main.querySelectorAll("[data-add]").forEach(c=>c.onclick=()=>{cb.sel.push(+c.dataset.add);cb.q="";viewCombo()});
@@ -273,11 +274,11 @@ function viewNarou(){
     main.innerHTML=`<h2>各类型在季度榜的席位数<small>每年 4 个季度榜 × 前 300 名</small></h2><p class="note">小説家になろう是日本最大的 Web 小说站，「なろう系」动画、漫画、纵向漫画的大半原作出自这里。季度榜反映的是日本读者当下在追什么，比动画化早两到三年。</p>
     <table class="heat"><tr><th>类型</th>${Y.map(y=>`<th class="n">${y}</th>`).join("")}</tr>${gs.map(o=>`<tr><td>${esc(o.g)}</td>${o.a.map(v=>`<td class="h" style="${heat(v,mx)}">${v}</td>`).join("")}</tr>`).join("")}</table>`;return}
   const ql=nr.q.toLowerCase(),genres=[...new Set(D.novels.map(n=>n[2]))];
-  const rows=D.novels.filter(n=>(!nr.aud||n[5]===nr.aud)&&(!nr.genre||n[2]===nr.genre)&&(!ql||(n[1]+n[7]).toLowerCase().includes(ql)||n[6].some(i=>{const t=TAG.get(i);return t&&(t.z.includes(nr.q)||t.n.includes(nr.q))})));
+  const rows=D.novels.filter(n=>(!nr.aud||n[5]===nr.aud)&&(!nr.genre||n[2]===nr.genre)&&(!ql||n[1].toLowerCase().includes(ql)||n[6].some(i=>{const t=TAG.get(i);return t&&(t.z.includes(nr.q)||t.n.includes(nr.q))})));
   const per=50,pg=pager(nr,rows.length,per);
-  main.innerHTML=`<div class="filters"><label>类型</label><select data-f="genre"><option value="">全部</option>${genres.map(g=>`<option ${nr.genre===g?"selected":""}>${esc(g)}</option>`).join("")}</select><label>受众</label>${grp("aud",[["","全部"],["男性向","男性向"],["女性向","女性向"]],nr.aud)}<input type="search" data-f="q" placeholder="搜索标题、简介或关键词" value="${esc(nr.q)}"></div>
+  main.innerHTML=`<div class="filters"><label>类型</label><select data-f="genre"><option value="">全部</option>${genres.map(g=>`<option ${nr.genre===g?"selected":""}>${esc(g)}</option>`).join("")}</select><label>受众</label>${grp("aud",[["","全部"],["男性向","男性向"],["女性向","女性向"]],nr.aud)}<input type="search" data-f="q" placeholder="搜索标题或关键词" value="${esc(nr.q)}"></div>
   <p class="note">综合评分最高的 5000 部（库内共 ${fmt(D.meta.counts.narou_novels)} 部，完整数据在 SQLite 里）。</p>
-  <table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th><th class="n">季度榜最高</th><th>关键词</th></tr>${rows.slice((nr.page-1)*per,nr.page*per).map(n=>`<tr><td style="min-width:280px">${esc(n[1])}<div class="sub">${esc(n[7])}…</div></td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td><td class="n">${n[8]??"–"}</td><td class="sub">${n[6].slice(0,8).map(i=>TAG.get(i)).filter(Boolean).map(t=>esc(t.z)).join(" · ")}</td></tr>`).join("")}</table>${pg}`;
+  <table><tr><th>作品</th><th>类型</th><th class="n">首发</th><th>受众</th><th class="n">综合评分</th><th class="n">季度榜最高</th><th>关键词</th></tr>${rows.slice((nr.page-1)*per,nr.page*per).map(n=>`<tr><td style="min-width:280px">${nlink(n)}</td><td>${esc(n[2])}</td><td class="n">${n[3]}</td><td>${esc(n[5])}</td><td class="n">${fmt(n[4])}</td><td class="n">${n[7]??"–"}</td><td class="sub">${n[6].slice(0,8).map(i=>TAG.get(i)).filter(Boolean).map(t=>esc(t.z)).join(" · ")}</td></tr>`).join("")}</table>${pg}`;
   bindFilters(nr,viewNarou);bindPager(nr,viewNarou)}
 
 /* ---------- 角色 ---------- */
@@ -328,7 +329,7 @@ function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;con
   <li><b>未纳入：</b>pixiv 百科事典、niconico 大百科、TV Tropes、アニヲタWiki 拒绝脚本访问，没有绕过。</li></ul>
   <h2>数据从哪来</h2><ul class="plain">
   <li><b>AniList</b>（GraphQL API）：2018 年以来日本原产的动画 ${D.meta.media.anime} 部、漫画 ${D.meta.media.manga} 部、轻小说 ${D.meta.media.novel} 部，按人气从高到低抓取。带社区标注的题材标签（每个标签有 0–100 的相关度）、评分、收藏人数、主要角色。</li>
-  <li><b>小説家になろう</b>（官方 API）：2018 年 1 月至今每个季度榜的前 300 名，加各类型累计评分前 500，共 ${fmt(c.narou_novels)} 部，含作者自填关键词与简介。</li>
+  <li><b>小説家になろう</b>（官方 API）：2018 年 1 月至今每个季度榜的前 300 名，加各类型累计评分前 500，共 ${fmt(c.narou_novels)} 部，含作者自填关键词；简介不转载，点作品名到原页面查看。</li>
   <li><b>日文维基百科浏览量</b>（Wikimedia Pageviews API）：${D.meta.jawiki_linked} 部作品对上了日文维基条目，取 2018 年以来的浏览量。</li>
   <li><b>VNDB</b>：2018 年以来日本原创视觉小说的 ${fmt(c.vn_chars)} 个角色及其人设属性。</li>
   <li><b>日文维基百科榜单条目</b>：${c.awards} 条奖项与年榜记录。</li>
