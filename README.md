@@ -21,7 +21,7 @@
 | `media` | 媒介：漫画（49）/ 游戏（55）/ 日剧（46）/ 通用（64）。按媒介追加的 200 条（id 以 `m` 开头）和 14 条与之重名的原有条目有值；清单在 `scripts/build_concepts_media.py`，人工拟定，没有库内走势数据 |
 | `definition` `origin` `elements` `structure` `variants` `combos` `works` `parents` `related` | 事实项：定义、起源演变、构成要素、典型结构、变体、常见搭配、来源点名的代表作、上位与相关概念。只写取材原文里有的内容 |
 | `appeal` `pitfalls` `short_drama` | 分析项：受众诉求、雷点与疲劳点、短剧适配。是结合库内数据做的判断，不是来源原文 |
-| `grounding` | 依据等级：`百科`（688 条，有百科正文可依）/ `定义`（121 条，只有标签库的一两句定义）/ `通识`（19 条，没有可用来源，按通行理解写，使用前请核对） |
+| `grounding` | 依据等级：`百科`（738 条，有百科正文可依）/ `定义`（76 条，只有标签库的一两句定义）/ `通识`（14 条，没有可用来源，按通行理解写，使用前请核对） |
 | `sources` | 实际用到的来源与链接 |
 | `pixiv_illust` / `pixiv_novel` | pixiv 同名标签的插画数、小说数 |
 
@@ -34,7 +34,7 @@ SELECT name_zh, definition, structure, variants, pitfalls, short_drama
 FROM kb_entries WHERE name_ja='ざまぁ' OR aliases LIKE '%ざまぁ%';
 ```
 
-**取材来源**：萌娘百科、同人用語の基礎知識、日文维基百科（概念条目，以及「なろう系」「悪役令嬢」等约 100 个类型学总论条目的相关段落）、pixiv 标签（一句话释义与作品量）、AniList 与 VNDB 的属性定义。pixiv 百科事典、niconico 大百科、TV Tropes、アニヲタWiki 拒绝脚本访问，未纳入。
+**取材来源**：萌娘百科、同人用語の基礎知識、日文维基百科（概念条目，以及「なろう系」「悪役令嬢」等约 100 个类型学总论条目的相关段落）、pixiv 标签（一句话释义与作品量）、AniList 与 VNDB 的属性定义、All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，约 460 条概念据此补充了要素、变体和代表作）。pixiv 百科事典和 TV Tropes 在 robots.txt 里明确禁止 AI 爬虫，niconico 大百科与アニヲタWiki 拒绝脚本访问，均未纳入，也没有绕过。
 
 **读条目时要知道的**
 
@@ -97,7 +97,7 @@ Claude Desktop 等用 JSON 配置的客户端：
 | 日文维基百科榜单条目 | このライトノベルがすごい!、次にくるマンガ大賞、このマンガがすごい!、マンガ大賞、電子コミック大賞、ネット流行語100、アニメ流行語大賞、全国書店員が選んだおすすめコミック | 日本读者、书店店员、网民投票 |
 | 平台年榜与行业报道 | LINEマンガ、ピッコマ、めちゃコミック、コミックシーモア、ebookjapan、まんが王国 年榜；日本短剧 / AI 动画短剧 / 市场规模 / 用户调查的事实条目，每条带来源链接 | 日本付费用户 |
 
-pixiv 百科事典与 niconico 大百科拒绝脚本访问，未纳入。
+pixiv 百科事典、TV Tropes 禁止 AI 爬虫，niconico 大百科、アニヲタWiki 拒绝脚本访问，未纳入。
 
 ## 表结构
 
@@ -166,6 +166,18 @@ python build_concepts_media.py                 # 追加漫画/游戏/日剧/通�
 for s in defs moegirl doujin pixiv jawiki umbrella; do python fetch_kb_sources.py $s; done   # jawiki 与 umbrella 同主机，不要并发
 python prepare_kb_batches.py                   # 打包成 data/kb/batches/A01.. B01.. M01..
 # 每个批次交给模型按 data/kb/WRITING_GUIDE.md 撰写，输出到 data/kb/entries/<批次>.json
+python build_db.py && python export_web.py
+```
+
+用 All The Tropes 补充条目（修订批次 R01..，入库时覆盖同 id 的旧条目）：
+
+```bash
+# 先从 https://huggingface.co/datasets/UBC-SLIME/allthetropes 下载 wikiteam/allthetropesorg.tar.gz（约 650MB，放在仓库外）
+python att_index.py <allthetropesorg.tar.gz> <att.db>   # 解析成本地 SQLite 索引
+python att_match.py propose <att.db>      # 生成 data/kb/att/prop_in_*.json；交给模型按 TV Tropes 命名提候选标题，输出 prop_out_*.json
+python att_match.py candidates <att.db>   # 核对标题是否存在，生成 cand_*.json；交给模型判断是否同一概念，输出 ok_*.json
+python att_match.py extract <att.db>      # 抽取正文到 data/kb/sources/att/
+python att_match.py batches <att.db>      # 生成 data/kb/batches/R*.json，按 WRITING_GUIDE.md「修订条目」一节撰写
 python build_db.py && python export_web.py
 ```
 

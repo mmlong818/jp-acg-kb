@@ -96,7 +96,7 @@ ul.plain{list-style:none;padding:0;margin:0} ul.plain li{border-bottom:1px solid
 <div class="lip"><div class="wrap" id="lip"></div></div>
 <div class="wrap">
   <main id="main"></main>
-  <footer><div>知识库取材：萌娘百科、同人用語の基礎知識、日文维基百科、pixiv 标签。统计数据来源：AniList、小説家になろう API、Wikimedia Pageviews（日文维基）、VNDB、日文维基百科榜单条目、各平台公开年榜报道。口径与局限见「说明」。<br>许可：<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC 4.0</a>，转载请署名并附 <a href="https://github.com/mmlong818/jp-acg-kb" target="_blank" rel="noopener">仓库链接</a>，不可商用；也可作为 MCP 服务器接入 AI 客户端（见仓库 README）。</div><div id="foot"></div></footer>
+  <footer><div>知识库取材：萌娘百科、同人用語の基礎知識、日文维基百科、All The Tropes（CC BY-SA 4.0）、pixiv 标签。统计数据来源：AniList、小説家になろう API、Wikimedia Pageviews（日文维基）、VNDB、日文维基百科榜单条目、各平台公开年榜报道。口径与局限见「说明」。<br>许可：<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC 4.0</a>，转载请署名并附 <a href="https://github.com/mmlong818/jp-acg-kb" target="_blank" rel="noopener">仓库链接</a>，不可商用；也可作为 MCP 服务器接入 AI 客户端（见仓库 README）。</div><div id="foot"></div></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script src="data.js"></script>
@@ -322,11 +322,11 @@ function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;con
   <h2>知识库条目怎么写出来的</h2><ul class="plain">
   <li><b>共 ${kbN} 条</b>，覆盖题材、世界观、角色原型、剧情套路。概念表由库内三个来源（AniList 标签、なろう关键词、VNDB 角色属性）合并同义项，再补上类型学术语（なろう系、セカイ系、ざまぁ 等）得到。</li>
   <li><b>另有 ${(D.kb||[]).filter(e=>(e.media||[]).length).length} 条带媒介标记</b>：漫画（分镜、漫符、连载制度等）、游戏（视觉小说、好感度、多结局、抽卡等）、日剧（月九、晨间剧、各类型剧等）和各媒介通用的叙事技法（伏笔、悬念结尾、反转等）。这批概念清单是人工拟定的，不来自标签统计，大多没有库内走势数据；用列表上方的「媒介」筛选查看。</li>
-  <li><b>取材来源：</b>萌娘百科、同人用語の基礎知識、日文维基百科的概念条目与类型学总论条目、AniList 与 VNDB 的属性定义、pixiv 同名标签的作品量与共现标签。</li>
+  <li><b>取材来源：</b>萌娘百科、同人用語の基礎知識、日文维基百科的概念条目与类型学总论条目、AniList 与 VNDB 的属性定义、pixiv 同名标签的作品量与共现标签，以及 All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，约 460 条概念据此补充了要素、变体和代表作）。条目里来自 All The Tropes 的部分是中文转述，按 CC BY-SA 4.0 署名并附原页链接。</li>
   <li><b>事实与分析分开。</b>定义、起源演变、构成要素、典型结构、变体、常见搭配、代表作只写来源原文里有的内容；「受众诉求、雷点、短剧适配」是结合库内数据做的分析，页面上用灰底单独标出，不是来源原文。</li>
   <li><b>依据分三级：</b>「有百科原文依据」${kbG("百科")} 条（有百科条目正文可依）；「仅属性定义」${kbG("定义")} 条（只有标签库的一两句定义，写得短）；「通识」${kbG("通识")} 条（来源里没有可用内容，按通行理解写，使用前请核对）。</li>
   <li><b>条目由模型撰写，未经人工逐条校对。</b>日文名、别名有少量是离线翻译；萌娘百科存在同名异义条目，已要求撰写时丢弃，但不保证没有漏网。每条末尾附来源链接，可点开核对。</li>
-  <li><b>未纳入：</b>pixiv 百科事典、niconico 大百科、TV Tropes、アニヲタWiki 拒绝脚本访问，没有绕过。</li></ul>
+  <li><b>未纳入：</b>pixiv 百科事典、TV Tropes 在 robots.txt 里明确禁止 AI 爬虫，niconico 大百科、アニヲタWiki 拒绝脚本访问，都没有绕过。</li></ul>
   <h2>数据从哪来</h2><ul class="plain">
   <li><b>AniList</b>（GraphQL API）：2018 年以来日本原产的动画 ${D.meta.media.anime} 部、漫画 ${D.meta.media.manga} 部、轻小说 ${D.meta.media.novel} 部，按人气从高到低抓取。带社区标注的题材标签（每个标签有 0–100 的相关度）、评分、收藏人数、主要角色。</li>
   <li><b>小説家になろう</b>（官方 API）：2018 年 1 月至今每个季度榜的前 300 名，加各类型累计评分前 500，共 ${fmt(c.narou_novels)} 部，含作者自填关键词；简介不转载，点作品名到原页面查看。</li>
@@ -343,7 +343,7 @@ function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;con
   <li><b>占比的分母是抓到的作品。</b>动画抓到收藏人数约 270 以上，漫画受接口上限只取人气最高的 5000 部（约 630 以上），轻小说取前 500 部，冷门作品不在内。2026 年的动画包含已公布档期的作品，漫画和轻小说的近两年数量偏少（新作还没积累到足够人气）。</li>
   <li><b>なろう已删除的作品</b>取不到详情，不计入占比的分母。</li>
   <li><b>没有直接的短剧收视数据。</b>日本竖屏短剧平台不公开作品级数据，库里只有行业报道中的零散事实。本库回答的是「日本二次元受众喜欢什么故事元素」，是否适合短剧形态还要自行判断。</li>
-  <li>pixiv 百科与 niconico 大百科拒绝脚本访问，未纳入。</li></ul></div></div>`}
+  <li>pixiv 百科、TV Tropes 禁止 AI 爬虫，niconico 大百科、アニヲタWiki 拒绝脚本访问，未纳入。</li></ul></div></div>`}
 
 /* ---------- 知识库 ---------- */
 const kb={dim:"",q:"",id:null,g:"",sort:"w",m:""};

@@ -214,6 +214,7 @@ def main():
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     for line in sys.stdin:
+        line = line.lstrip("﻿")   # 部分 Windows 管道会在开头加 BOM
         if not line.strip():
             continue
         try:

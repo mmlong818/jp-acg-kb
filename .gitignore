@@ -11,3 +11,5 @@ data/kb/log_*.txt
 data/jp_acg.db
 __pycache__/
 .playwright-mcp/
+data/kb/att/
+授权申请草稿.md
