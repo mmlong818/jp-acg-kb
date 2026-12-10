@@ -1,4 +1,4 @@
-"""日本二次元类型学知识库 MCP 服务器（stdio，纯 Python 标准库，Python 3.9+）。
+"""猫叔的日式二次元创作仓库 MCP 服务器（stdio，纯 Python 标准库，Python 3.9+）。
 
 数据：优先读仓库里的 web/data.js；单独拷走本文件使用时，从公开网页下载 data.js 并缓存。
 用法见仓库 README「作为 MCP 使用」一节。许可：CC BY-NC 4.0（不可商用，转载署名）。
@@ -8,7 +8,7 @@ import json, os, re, sys, tempfile, time, urllib.request
 REMOTE = "https://mmlong818.github.io/jp-acg-kb/data.js"
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data.js")
 CACHE = os.path.join(tempfile.gettempdir(), "jp-acg-kb-data.js")
-ATTRIBUTION = "来源：日本二次元类型学知识库 https://github.com/mmlong818/jp-acg-kb （CC BY-NC 4.0，转载请署名，不可商用）"
+ATTRIBUTION = "来源：猫叔的日式二次元创作仓库 https://github.com/mmlong818/jp-acg-kb （CC BY-NC 4.0，转载请署名，不可商用）"
 GL = {"百科": "依据百科原文", "定义": "仅依据属性定义", "通识": "无来源原文，按通识撰写，需核对"}
 PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
@@ -117,7 +117,7 @@ def t_context(keys, brief_mode=True):
     for k in keys[:12]:
         e = find(k)
         (out.append(md(e, full=not brief_mode)) if e else miss.append(k))
-    head = "# 创作参考（日本二次元类型学知识库）\n事实项来自所列来源；标「分析」的段落是编者归纳，可作为创作建议。"
+    head = "# 创作参考（猫叔的日式二次元创作仓库）\n事实项来自所列来源；标「分析」的段落是编者归纳，可作为创作建议。"
     tail = ("\n\n未找到：" + "、".join(miss) if miss else "") + "\n\n" + ATTRIBUTION
     return head + "\n\n" + "\n\n".join(out) + tail
 
@@ -165,7 +165,7 @@ def t_facts(query="", limit=20):
 
 S = lambda **p: {"type": "object", "properties": p}
 TOOLS = [
-    {"name": "kb_search", "description": "搜索日本二次元类型学知识库（题材、世界观、角色属性、剧情套路、技法等 828 条）。query 可用中文、日文或英文；可按维度、媒介、档位筛选。返回条目摘要。",
+    {"name": "kb_search", "description": "搜索猫叔的日式二次元创作仓库的类型学知识库（题材、世界观、角色属性、剧情套路、技法等 828 条）。query 可用中文、日文或英文；可按维度、媒介、档位筛选。返回条目摘要。",
      "inputSchema": S(query={"type": "string", "description": "关键词，如 恶役千金 / 悪役令嬢 / tsundere；留空则按热度列出"},
                       dim={"type": "string", "description": "维度，如 题材、世界观、角色、关系、剧情、风格、技法；kb_dimensions 可列出全部"},
                       media={"type": "string", "enum": ["", "漫画", "游戏", "日剧", "通用"]},
@@ -192,7 +192,7 @@ def handle(m):
         v = p.get("protocolVersion")
         return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}},
                 "serverInfo": {"name": "jp-acg-kb", "version": "1.0.0"},
-                "instructions": "日本二次元类型学知识库：先 kb_search 找条目，再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
+                "instructions": "猫叔的日式二次元创作仓库（日本二次元类型学知识库）：先 kb_search 找条目，再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
     if method == "ping":
         return {}
     if method == "tools/list":
