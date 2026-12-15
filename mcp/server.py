@@ -59,23 +59,26 @@ def score(e, q):
         return 60
     if q in norm(e["def"]):
         return 30
-    body = " ".join([e.get("origin") or "", *e["elements"], *e["structure"], *e["variants"], e.get("appeal") or "", e.get("sd") or ""])
+    body = " ".join([e.get("origin") or "", *e["elements"], *e["structure"], *e["variants"], e.get("appeal") or "", e.get("ua") or "", e.get("un") or ""])
     return 10 if q in norm(body) else 0
 
 
 def brief(e):
-    return {"id": e["id"], "名称": e["zh"], "日文": e["ja"], "维度": e["dims"], "媒介": e["media"], "依据": e["g"], "定义": e["def"]}
+    return {"id": e["id"], "名称": e["zh"], "日文": e["ja"], "模块": e["mod"], "子类": e["sub"], "状态": e["st"], "依据": e["g"], "定义": e["def"]}
 
 
 def md(e, full=True):
     L = [f"## {e['zh']}（{e['id']}）", " / ".join(x for x in [e["ja"], e["en"]] if x)]
     if e["alias"]:
         L.append("别名：" + "、".join(e["alias"]))
-    L.append(f"维度：{'/'.join(e['dims'])}" + (f"　媒介：{'/'.join(e['media'])}" if e["media"] else "") + f"　依据：{GL.get(e['g'], e['g'])}")
+    L.append(f"模块：{e['mod']}" + (f"/{e['sub']}" if e["sub"] else "") + f"　依据：{GL.get(e['g'], e['g'])}" + ("　（已存档）" if e["st"] == "存档" else ""))
+    if e["merged"]:
+        L.append(f"这条与 {e['merged']} 重复，以那一条为准。")
     L.append("\n**定义**　" + e["def"])
     secs = [("起源与演变", e.get("origin")), ("构成要素", e["elements"]), ("结构 / 用法", e["structure"]), ("变体", e["variants"]),
             ("常见组合", e["combos"]), ("代表作", e["works"])] if full else [("构成要素", e["elements"]), ("结构 / 用法", e["structure"])]
-    secs += [("受众为什么喜欢（分析）", e.get("appeal")), ("常见雷区（分析）", e.get("pitfalls")), ("短剧适配（分析）", e.get("sd"))]
+    secs += [("受众为什么喜欢（分析）", e.get("appeal")), ("常见雷区（分析）", e.get("pitfalls")),
+             ("编剧用法·动画（分析）", e.get("ua")), ("编剧用法·轻小说（分析）", e.get("un"))]
     for title, v in secs:
         if not v:
             continue
@@ -89,11 +92,11 @@ def md(e, full=True):
     return "\n".join(L)
 
 
-def t_search(query="", dim="", media="", tier="", limit=10):
+def t_search(query="", module="", tier="", archived=False, limit=10):
     d, q = db(), norm(query)
     rows = []
     for e in d["kb"]:
-        if dim and dim not in e["dims"] or media and media not in e["media"] or tier and e["tier"] != tier:
+        if module and e["mod"] != module or tier and e["tier"] != tier or e["st"] == "存档" and not archived:
             continue
         s = score(e, q) if q else 1
         if s:
@@ -124,13 +127,13 @@ def t_context(keys, brief_mode=True):
 
 def t_dims():
     d = db()
-    dims, media = {}, {}
+    mods = {}
     for e in d["kb"]:
-        for x in e["dims"]:
-            dims[x] = dims.get(x, 0) + 1
-        for x in e["media"]:
-            media[x] = media.get(x, 0) + 1
-    return {"条目数": len(d["kb"]), "维度": dims, "媒介": media, "依据等级": GL, "档位": {"A": "深写", "B": "简写"}}
+        if e["st"] == "现役":
+            k = e["mod"] + (f"/{e['sub']}" if e["sub"] else "")
+            mods[k] = mods.get(k, 0) + 1
+    return {"条目数": len(d["kb"]), "现役条目数": sum(mods.values()), "模块/子类（现役）": mods,
+            "依据等级": GL, "档位": {"A": "深写", "B": "简写"}, "说明": "存档条目默认不出现在 kb_search 结果里，archived=true 时包括"}
 
 
 def t_trend(name):
@@ -165,18 +168,18 @@ def t_facts(query="", limit=20):
 
 S = lambda **p: {"type": "object", "properties": p}
 TOOLS = [
-    {"name": "kb_search", "description": "搜索猫叔的日式二次元创作仓库的类型学知识库（题材、世界观、角色属性、剧情套路、技法等 828 条）。query 可用中文、日文或英文；可按维度、媒介、档位筛选。返回条目摘要。",
+    {"name": "kb_search", "description": "搜索猫叔的日式二次元创作仓库（日番与轻小说编剧知识库）：术语、形式类型、世界观、角色、语言、行为、套路、编剧结构八个模块。query 可用中文、日文或英文；可按模块、档位筛选。返回条目摘要。",
      "inputSchema": S(query={"type": "string", "description": "关键词，如 恶役千金 / 悪役令嬢 / tsundere；留空则按热度列出"},
-                      dim={"type": "string", "description": "维度，如 题材、世界观、角色、关系、剧情、风格、技法；kb_dimensions 可列出全部"},
-                      media={"type": "string", "enum": ["", "漫画", "游戏", "日剧", "通用"]},
+                      module={"type": "string", "enum": ["", "术语", "形式类型", "世界观", "角色", "语言", "行为", "套路", "编剧结构"]},
                       tier={"type": "string", "enum": ["", "A", "B"]},
+                      archived={"type": "boolean", "default": False, "description": "是否包括已存档条目"},
                       limit={"type": "integer", "default": 10, "maximum": 50})},
-    {"name": "kb_get", "description": "按 id（如 k001）或名称（中/日/英/别名）读取一个条目全文：定义、起源、构成要素、结构、变体、组合、代表作、受众喜好分析、雷区、短剧适配、来源链接。",
+    {"name": "kb_get", "description": "按 id（如 k001）或名称（中/日/英/别名）读取一个条目全文：定义、起源、构成要素、结构、变体、组合、代表作、受众喜好分析、雷区、编剧用法（动画 / 轻小说）、来源链接。",
      "inputSchema": {**S(key={"type": "string"}), "required": ["key"]}},
-    {"name": "kb_context", "description": "把多个条目打包成一份给剧本创作用的参考（最多 12 个），适合直接放进写剧本的上下文。brief=true 时只保留定义、要素、结构、喜好、雷区、短剧适配。",
+    {"name": "kb_context", "description": "把多个条目打包成一份给剧本创作用的参考（最多 12 个），适合直接放进写剧本的上下文。brief=true 时只保留定义、要素、结构、喜好、雷区、编剧用法。",
      "inputSchema": {**S(keys={"type": "array", "items": {"type": "string"}, "description": "条目 id 或名称"},
                          brief={"type": "boolean", "default": True}), "required": ["keys"]}},
-    {"name": "kb_dimensions", "description": "列出知识库的维度、媒介、依据等级及各自条目数。", "inputSchema": S()},
+    {"name": "kb_dimensions", "description": "列出知识库的模块、子类、依据等级及各自条目数。", "inputSchema": S()},
     {"name": "trend_tag", "description": "查询某个题材 / 属性标签 2018 年以来在动画、漫画、なろう小说中的逐年占比（分男性向 / 女性向），以及日本本土偏好指标。",
      "inputSchema": {**S(name={"type": "string", "description": "标签中文名或原名，如 异世界 / Isekai / 悪役令嬢"}), "required": ["name"]}},
     {"name": "market_facts", "description": "检索日本短剧 / AI 动画市场事实、各漫画平台年榜、漫画与轻小说奖项榜单，每条带来源链接。",
@@ -192,7 +195,7 @@ def handle(m):
         v = p.get("protocolVersion")
         return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}},
                 "serverInfo": {"name": "jp-acg-kb", "version": "1.0.0"},
-                "instructions": "猫叔的日式二次元创作仓库（日本二次元类型学知识库）：先 kb_search 找条目，再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
+                "instructions": "猫叔的日式二次元创作仓库（日番与轻小说编剧知识库）：先 kb_search 找条目（默认不含已存档条目），再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
     if method == "ping":
         return {}
     if method == "tools/list":

@@ -5,6 +5,7 @@ from common import ROOT, RAW, load
 from taxonomy_anilist import classify, GENRE_ZH
 from taxonomy_narou import narou_classify, NAROU_GENRE
 from taxonomy_vndb import TRAIT_GROUP_DIM, TRAIT_ZH, TRAIT_DROP
+from kb_modules import classify as kb_classify
 
 DB = os.path.join(ROOT, "data", "jp_acg.db")
 if os.path.exists(DB):
@@ -51,16 +52,19 @@ CREATE TABLE vn_char_tags(char_id TEXT, tag_id INTEGER, PRIMARY KEY(char_id, tag
 CREATE TABLE awards(award TEXT, category TEXT, year INTEGER, rank INTEGER, title TEXT, author TEXT, note TEXT, source_url TEXT);
 CREATE TABLE platform_rankings(platform TEXT, list TEXT, segment TEXT, year INTEGER, rank INTEGER, title TEXT, genre_tags TEXT, synopsis_hint TEXT, source_url TEXT);
 CREATE TABLE market_facts(topic TEXT, fact TEXT, year INTEGER, source_name TEXT, source_url TEXT);
-CREATE TABLE kb_entries(        -- 知识库条目：题材/世界观/角色/套路 的百科式说明
+CREATE TABLE kb_entries(        -- 知识库条目：编剧知识库 8 个模块的百科式说明
   id TEXT PRIMARY KEY, name_zh TEXT, name_ja TEXT, name_en TEXT, aliases TEXT, dims TEXT,
   tier TEXT,                   -- A=深写 B=简写
   grounding TEXT,              -- 百科=有百科原文依据 / 定义=只有属性定义 / 通识=无来源、按通识写
   definition TEXT, origin TEXT,
   elements TEXT, structure TEXT, variants TEXT, combos TEXT, works TEXT,   -- JSON 数组
-  appeal TEXT, pitfalls TEXT, short_drama TEXT,                            -- 分析项（非来源原文）
+  appeal TEXT, pitfalls TEXT, usage_anime TEXT, usage_novel TEXT,         -- 分析项（非来源原文）；usage_* = 编剧用法（动画 / 轻小说）
   parents TEXT, related TEXT, sources TEXT,                                -- JSON
   pixiv_illust INTEGER, pixiv_novel INTEGER, weight INTEGER,
-  media TEXT);                 -- 媒介：漫画 / 游戏 / 日剧 / 通用（只有按媒介追加的条目有值）
+  media TEXT,                  -- 取材媒介：漫画 / 游戏 / 日剧 / 通用（只有按媒介追加的条目有值）
+  module TEXT, sub TEXT,       -- 模块与子类，见 scripts/kb_modules.py
+  status TEXT,                 -- 现役 / 存档
+  merged_into TEXT);           -- 重复条目指向保留的条目 id
 CREATE TABLE kb_entry_tags(entry_id TEXT, tag_id INTEGER, PRIMARY KEY(entry_id, tag_id));  -- 条目 ↔ 统计标签
 CREATE TABLE tag_year_stats(   -- 预计算：标签 × 年 × 受众 的作品数与占比
   tag_id INTEGER, scope TEXT,  -- anime / manga / novel / narou_rank(季度榜上榜席位) / vn_char
@@ -280,12 +284,12 @@ if os.path.isdir(os.path.join(KBD, "entries")):
                 k = kb_norm(re.sub(r"[（(].*?[）)]", "", w))
                 (kept if k and (k in hay or k[:6] in hay) else dropped).append(w)
             e["works"] = kept
-            cur.execute("INSERT OR REPLACE INTO kb_entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            cur.execute("INSERT OR REPLACE INTO kb_entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 c["id"], c["name_zh"], e.get("name_ja") or nmap.get(c["id"], {}).get("ja") or c["name_ja"], c["name_en"], J(e.get("aliases")),
                 "/".join(c["dims"]), c["tier"], e.get("grounding"), e.get("definition"), e.get("origin"), J(e.get("elements")),
                 J(e.get("structure")), J(e.get("variants")), J(e.get("combos")), J(e.get("works")), an.get("appeal"), an.get("pitfalls"),
-                an.get("short_drama"), J(e.get("parents")), J(e.get("related")), J(e.get("sources")),
-                px.get("illustManga_total"), px.get("novel_total"), c["weight"], "/".join(c.get("media") or [])))
+                an.get("usage_anime"), an.get("usage_novel"), J(e.get("parents")), J(e.get("related")), J(e.get("sources")),
+                px.get("illustManga_total"), px.get("novel_total"), c["weight"], "/".join(c.get("media") or []), *kb_classify(c)))
             for src in ("anilist", "narou", "vndb"):
                 for n in c[src]:
                     if (src, n) in tag_ids:

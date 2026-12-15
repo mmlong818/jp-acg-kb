@@ -88,7 +88,7 @@ ul.plain{list-style:none;padding:0;margin:0} ul.plain li{border-bottom:1px solid
   <header class="mast">
     <div class="mark">猫叔的<br>日式二次元创作仓库</div>
     <div class="mast-r">
-      <p class="mission">面向日本二次元受众的短剧选题与剧本审查：<b>题材、世界观、角色、套路</b>，以及漫画、游戏、日剧里可借用的<b>技法</b>的百科式知识条目，附 2018–2026 年的热度数据。<span id="gen"></span></p>
+      <p class="mission">日番与轻小说的编剧知识库：<b>术语、形式类型、世界观、角色、语言、行为、套路、编剧结构</b>八个模块的百科式条目，附 2018–2026 年的热度数据。<span id="gen"></span></p>
       <nav class="sec" id="nav"></nav>
     </div>
   </header>
@@ -224,7 +224,7 @@ function viewCombo(){
   const tg=x=>x[nar?6:15], yr=x=>x[nar?3:4];
   const hit=pool.filter(x=>cb.sel.every(i=>tg(x).includes(i)));
   const cand=cb.q?D.tags.filter(t=>t.s===src&&!cb.sel.includes(t.i)&&(t.z+t.n).toLowerCase().includes(cb.q.toLowerCase())).sort((a,b)=>b.t-a.t).slice(0,30):[];
-  let h=`<p class="note">把想做的短剧拆成几个元素（例如「恶役千金 + 复仇 + 学校」），看这个组合在日本${nar?" Web 小说":MED[cb.scope]}里有多少先例、表现如何、通常还搭配什么。先例多且表现好 = 已被验证的配方；先例少 = 蓝海或无人问津，需要结合「常见搭配」判断。</p>
+  let h=`<p class="note">把想写的故事拆成几个元素（例如「恶役千金 + 复仇 + 学校」），看这个组合在日本${nar?" Web 小说":MED[cb.scope]}里有多少先例、表现如何、通常还搭配什么。先例多且表现好 = 已被验证的配方；先例少 = 蓝海或无人问津，需要结合「常见搭配」判断。</p>
   <div class="filters" style="justify-content:flex-start"><input type="search" data-f="q" placeholder="搜索并添加元素（中/日/英）" value="${esc(cb.q)}" style="width:260px"><label>受众</label>${grp("aud",[["全部","全部"],["男性向","男性向"],["女性向","女性向"]],cb.aud)}</div>
   ${cand.length?`<div class="chips">${cand.map(t=>`<span class="chip ghost" data-add="${t.i}">+ ${esc(t.z)} <span class="sub">${esc(t.d)}</span></span>`).join("")}</div>`:""}
   <div class="chips">${cb.sel.map(i=>TAG.get(i)).map(t=>`<span class="chip sel" data-rm="${t.i}">${esc(t.z)} ×</span>`).join("")||`<span class="sub">尚未选择元素。可在上方搜索，或在「元素库」里点开某个元素后选「加入组合审查」。</span>`}</div>`;
@@ -320,10 +320,10 @@ function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;con
   const kbN=(D.kb||[]).length,kbG=g=>(D.kb||[]).filter(e=>e.g===g).length;
   main.innerHTML=`<div class="cols"><div>
   <h2>知识库条目怎么写出来的</h2><ul class="plain">
-  <li><b>共 ${kbN} 条</b>，覆盖题材、世界观、角色原型、剧情套路。概念表由库内三个来源（AniList 标签、なろう关键词、VNDB 角色属性）合并同义项，再补上类型学术语（なろう系、セカイ系、ざまぁ 等）得到。</li>
-  <li><b>另有 ${(D.kb||[]).filter(e=>(e.media||[]).length).length} 条带媒介标记</b>：漫画（分镜、漫符、连载制度等）、游戏（视觉小说、好感度、多结局、抽卡等）、日剧（月九、晨间剧、各类型剧等）和各媒介通用的叙事技法（伏笔、悬念结尾、反转等）。这批概念清单是人工拟定的，不来自标签统计，大多没有库内走势数据；用列表上方的「媒介」筛选查看。</li>
-  <li><b>取材来源：</b>萌娘百科、同人用語の基礎知識、日文维基百科的概念条目与类型学总论条目、AniList 与 VNDB 的属性定义、pixiv 同名标签的作品量与共现标签，以及 All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，约 460 条概念据此补充了要素、变体和代表作）。条目里来自 All The Tropes 的部分是中文转述，按 CC BY-SA 4.0 署名并附原页链接。</li>
-  <li><b>事实与分析分开。</b>定义、起源演变、构成要素、典型结构、变体、常见搭配、代表作只写来源原文里有的内容；「受众诉求、雷点、短剧适配」是结合库内数据做的分析，页面上用灰底单独标出，不是来源原文。</li>
+  <li><b>共 ${kbN} 条，其中现役 ${(D.kb||[]).filter(e=>e.st==="现役").length} 条</b>，分为术语、形式类型、世界观、角色、语言、行为、套路、编剧结构八个模块；与日番、轻小说编剧关系不大、信息量低或重复的条目标为「存档」，默认不显示。概念表由库内三个来源（AniList 标签、なろう关键词、VNDB 角色属性）合并同义项，再补上类型学术语（なろう系、セカイ系、ざまぁ 等）得到。</li>
+  <li><b>另有 ${(D.kb||[]).filter(e=>(e.media||[]).length).length} 条带媒介标记</b>：漫画（分镜、漫符、连载制度等）、游戏（视觉小说、好感度、多结局、抽卡等）、日剧（月九、晨间剧、各类型剧等）和各媒介通用的叙事技法（伏笔、悬念结尾、反转等）。这批概念清单是人工拟定的，不来自标签统计，大多没有库内走势数据；其中只在原媒介里成立的（日剧品类、游戏运营机制、漫画画面技法等）已存档。</li>
+  <li><b>取材来源：</b>萌娘百科、同人用語の基礎知識、日文维基百科的概念条目与类型学总论条目、AniList 与 VNDB 的属性定义、pixiv 同名标签的作品量与共现标签，以及 All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，388 条概念据此补充了要素、变体和代表作）。各来源都只用于提炼概念、模式与事实，条目以中文自行撰写，未翻译或改编原文；条目末尾附原页链接。</li>
+  <li><b>事实与分析分开。</b>定义、起源演变、构成要素、典型结构、变体、常见搭配、代表作只写来源原文里有的内容；「受众诉求、雷点、编剧用法」是结合库内数据做的分析，页面上用灰底单独标出，不是来源原文。</li>
   <li><b>依据分三级：</b>「有百科原文依据」${kbG("百科")} 条（有百科条目正文可依）；「仅属性定义」${kbG("定义")} 条（只有标签库的一两句定义，写得短）；「通识」${kbG("通识")} 条（来源里没有可用内容，按通行理解写，使用前请核对）。</li>
   <li><b>条目由模型撰写，未经人工逐条校对。</b>日文名、别名有少量是离线翻译；萌娘百科存在同名异义条目，已要求撰写时丢弃，但不保证没有漏网。每条末尾附来源链接，可点开核对。</li>
   <li><b>未纳入：</b>pixiv 百科事典、TV Tropes 在 robots.txt 里明确禁止 AI 爬虫，niconico 大百科、アニヲタWiki 拒绝脚本访问，都没有绕过。</li></ul>
@@ -342,28 +342,29 @@ function viewAbout(){lip.innerHTML=`<a class="on">数据口径与局限</a>`;con
   <li><b>男性向 / 女性向是规则推断。</b>AniList：带少女向、女性向、BL、逆后宫、恶役千金标签记为女性向；带少年向、青年向、后宫标签或卖肉类型记为男性向；其余未标注（超过一半）。なろう：关键词含「女主人公」或属于异世界恋爱类型记为女性向；含「男主人公」「ハーレム」记为男性向。</li>
   <li><b>占比的分母是抓到的作品。</b>动画抓到收藏人数约 270 以上，漫画受接口上限只取人气最高的 5000 部（约 630 以上），轻小说取前 500 部，冷门作品不在内。2026 年的动画包含已公布档期的作品，漫画和轻小说的近两年数量偏少（新作还没积累到足够人气）。</li>
   <li><b>なろう已删除的作品</b>取不到详情，不计入占比的分母。</li>
-  <li><b>没有直接的短剧收视数据。</b>日本竖屏短剧平台不公开作品级数据，库里只有行业报道中的零散事实。本库回答的是「日本二次元受众喜欢什么故事元素」，是否适合短剧形态还要自行判断。</li>
+  <li><b>统计数据回答的是「日本二次元受众喜欢什么故事元素」</b>，不直接说明某个写法好不好，编剧用法是分析判断。</li>
   <li>pixiv 百科、TV Tropes 禁止 AI 爬虫，niconico 大百科、アニヲタWiki 拒绝脚本访问，未纳入。</li></ul></div></div>`}
 
 /* ---------- 知识库 ---------- */
-const kb={dim:"",q:"",id:null,g:"",sort:"w",m:""};
+const kb={dim:"",q:"",id:null,g:"",sort:"w",st:"现役"};
+const MODS=["术语","形式类型","世界观","角色","语言","行为","套路","编剧结构"];
 const KB=D.kb||[], KBN=new Map();KB.forEach(e=>{KBN.set(e.zh,e);(e.alias||[]).forEach(a=>KBN.has(a)||KBN.set(a,e));if(e.ja)KBN.has(e.ja)||KBN.set(e.ja,e)});
 const GL={"百科":"有百科原文依据","定义":"仅有属性定义为依据","通识":"无来源，按通识写"};
 function kbLink(n){const e=KBN.get(n)||KBN.get(String(n).replace(/[（(].*$/,""));return e?`<a data-kb="${e.id}">${esc(n)}</a>`:esc(n)}
 function viewKB(){
   if(!KB.length){lip.innerHTML="";main.innerHTML=`<p class="note">知识库条目尚未生成。</p>`;return}
-  const dims=["",...DIMS,"技法"];
-  lip.innerHTML=dims.map(d=>`<a data-d="${d}" class="${kb.dim===d?"on":""}">${d||"全部"} <span class="cnt">(${KB.filter(e=>!d||e.dims.includes(d)).length})</span></a>`).join("");
+  const inSt=e=>!kb.st||e.st===kb.st;
+  lip.innerHTML=["",...MODS].map(d=>`<a data-d="${d}" class="${kb.dim===d?"on":""}">${d||"全部"} <span class="cnt">(${KB.filter(e=>inSt(e)&&(!d||e.mod===d)).length})</span></a>`).join("");
   lip.querySelectorAll("a").forEach(a=>a.onclick=()=>{kb.dim=a.dataset.d;viewKB()});
   const ql=kb.q.toLowerCase();
-  let list=KB.filter(e=>(!kb.dim||e.dims.includes(kb.dim))&&(!kb.g||e.g===kb.g)&&(!kb.m||(e.media||[]).includes(kb.m))&&(!ql||[e.zh,e.ja,e.en,...(e.alias||[]),e.def].join(" ").toLowerCase().includes(ql)));
+  let list=KB.filter(e=>inSt(e)&&(!kb.dim||e.mod===kb.dim)&&(!kb.g||e.g===kb.g)&&(!ql||[e.zh,e.ja,e.en,...(e.alias||[]),e.def].join(" ").toLowerCase().includes(ql)));
   if(kb.sort==="p")list=[...list].sort((a,b)=>((b.pi||0)+(b.pn||0))-((a.pi||0)+(a.pn||0)));
   if(!list.find(e=>e.id===kb.id))kb.id=list.length?list[0].id:null;
   const e=KB.find(x=>x.id===kb.id);
-  let h=`<div class="filters"><label>媒介</label>${grp("m",[["","全部"],["漫画","漫画"],["游戏","游戏"],["日剧","日剧"],["通用","通用技法"]],kb.m)}<label>依据</label>${grp("g",[["","全部"],["百科","百科原文"],["定义","属性定义"],["通识","通识"]],kb.g)}<label>排序</label>${grp("sort",[["w","库内作品量"],["p","pixiv 作品量"]],kb.sort)}<input type="search" data-f="q" placeholder="搜索条目（中/日/英、别名、定义）" value="${esc(kb.q)}"></div>
-  <div class="kb"><div class="kb-list">${list.map(x=>`<a data-kb="${x.id}" class="${x.id===kb.id?"on":""}">${esc(x.zh)} <span class="ja">${esc(x.ja||"")}</span><div class="sub">${[...x.dims,...(x.media||[])].join(" · ")}${x.tier==="A"?"":" · 简"}</div></a>`).join("")||`<p class="note">没有匹配的条目。</p>`}</div><div class="entry">${e?entryHtml(e):""}</div></div>`;
+  let h=`<div class="filters"><label>状态</label>${grp("st",[["现役","现役"],["存档","存档"],["","全部"]],kb.st)}<label>依据</label>${grp("g",[["","全部"],["百科","百科原文"],["定义","属性定义"],["通识","通识"]],kb.g)}<label>排序</label>${grp("sort",[["w","库内作品量"],["p","pixiv 作品量"]],kb.sort)}<input type="search" data-f="q" placeholder="搜索条目（中/日/英、别名、定义）" value="${esc(kb.q)}"></div>
+  <div class="kb"><div class="kb-list">${list.map(x=>`<a data-kb="${x.id}" class="${x.id===kb.id?"on":""}">${esc(x.zh)} <span class="ja">${esc(x.ja||"")}</span><div class="sub">${[x.mod,x.sub].filter(Boolean).join(" · ")}${x.tier==="A"?"":" · 简"}${x.st==="存档"?" · 存档":""}</div></a>`).join("")||`<p class="note">没有匹配的条目。</p>`}</div><div class="entry">${e?entryHtml(e):""}</div></div>`;
   main.innerHTML=h;bindFilters(kb,viewKB);
-  main.querySelectorAll("[data-kb]").forEach(a=>a.onclick=()=>{kb.id=a.dataset.kb;if(!list.find(x=>x.id===kb.id)){kb.q="";kb.dim="";kb.g="";kb.m=""}viewKB();const on=main.querySelector(".kb-list a.on");on&&on.scrollIntoView({block:"nearest"});scrollTo(0,0)})}
+  main.querySelectorAll("[data-kb]").forEach(a=>a.onclick=()=>{kb.id=a.dataset.kb;if(!list.find(x=>x.id===kb.id)){kb.q="";kb.dim="";kb.g="";kb.st=""}viewKB();const on=main.querySelector(".kb-list a.on");on&&on.scrollIntoView({block:"nearest"});scrollTo(0,0)})}
 function entryHtml(e){
   const li=a=>a&&a.length?a.map(x=>`<li>${esc(x)}</li>`).join(""):"";
   const sec=(t,body)=>body?`<h3>${t}</h3>${body}`:"";
@@ -374,18 +375,19 @@ function entryHtml(e){
     if(t.v)data+=`<tr><td>视觉小说角色 <span class="ja">${esc(t.n)}</span></td><td colspan="6" class="sub">${Object.entries(t.v).map(([k,v])=>`${k} ${pct(v[1])}`).join(" ｜ ")}</td></tr>`}
   const ids=new Set(e.tags), aw=D.works.filter(w=>w[1]==="anime"&&w[15].some(i=>ids.has(i))).slice(0,8), nv=D.novels.filter(n=>n[6].some(i=>ids.has(i))).slice(0,6);
   return `<h1>${esc(e.zh)}</h1><div class="names">${[e.ja,e.en].filter(Boolean).map(esc).join(" / ")}${e.alias&&e.alias.length?` ｜ 别名：${e.alias.map(esc).join("、")}`:""}</div>
-  <div class="chips">${[...e.dims,...(e.media||[])].map(d=>`<span class="dim-tag">${d}</span>`).join("")}<span class="dim-tag" title="${GL[e.g]||""}">${GL[e.g]||esc(e.g||"")}</span>${e.pi!=null||e.pn!=null?`<span class="dim-tag">pixiv 同名标签：插画 ${fmt(e.pi)} · 小说 ${fmt(e.pn)}</span>`:""}</div>
+  ${e.merged?`<p class="note">这条与「${kbLink((KB.find(x=>x.id===e.merged)||{}).zh||e.merged)}」重复，已存档，以那一条为准。</p>`:e.st==="存档"?`<p class="note">已存档：与日番、轻小说编剧关系不大，或信息量低。</p>`:""}
+  <div class="chips">${[e.mod,e.sub,...(e.media||[]).map(m=>"取材自"+m)].filter(Boolean).map(d=>`<span class="dim-tag">${d}</span>`).join("")}<span class="dim-tag" title="${GL[e.g]||""}">${GL[e.g]||esc(e.g||"")}</span>${e.pi!=null||e.pn!=null?`<span class="dim-tag">pixiv 同名标签：插画 ${fmt(e.pi)} · 小说 ${fmt(e.pn)}</span>`:""}</div>
   <p class="lead">${esc(e.def)}</p>
   ${e.parents.length||e.related.length?`<p class="rel sub">${e.parents.length?`上位：${e.parents.map(kbLink).join("、")}　`:""}${e.related.length?`相关：${e.related.map(kbLink).join("、")}`:""}</p>`:""}
   ${sec("起源与演变",e.origin?`<p>${esc(e.origin)}</p>`:"")}
   ${sec("构成要素",e.elements.length?`<ul>${li(e.elements)}</ul>`:"")}
-  ${sec(e.dims[0]==="技法"?"怎么用（做法与步骤）":e.dims.includes("角色")&&!e.dims.includes("题材")&&!e.dims.includes("套路")?"典型登场方式与角色弧光":e.dims[0]==="世界观"?"设定规则与常见舞台装置":"典型剧情结构",e.structure.length?`<ol>${li(e.structure)}</ol>`:"")}
+  ${sec({编剧结构:"怎么用（做法与步骤）",术语:"怎么用（做法与步骤）",语言:"怎么用（做法与步骤）",角色:"典型登场方式与角色弧光",世界观:"设定规则与常见舞台装置"}[e.mod]||"典型剧情结构",e.structure.length?`<ol>${li(e.structure)}</ol>`:"")}
   ${sec("变体",e.variants.length?`<ul>${li(e.variants)}</ul>`:"")}
   ${sec("常见搭配",e.combos.length?`<p class="rel">${e.combos.map(kbLink).join("、")}</p>`:"")}
   ${sec("来源提到的代表作",e.works.length?`<p>${e.works.map(esc).join("、")}</p>`:"")}
   ${sec("库内数据",data?`<table><tr><th>范围</th><th>2018–2026</th><th class="n">18–20</th><th class="n">24–26</th><th class="n">变化</th><th class="n">男性向</th><th class="n">女性向</th></tr>${data}</table>`:"")}
   ${sec("库内代表作",(aw.length?`<p><span class="sub">动画（按全球人气）</span> ${aw.map(w=>`${esc(w[2]||w[3])}<span class="sub">(${w[4]})</span>`).join("、")}</p>`:"")+(nv.length?`<p><span class="sub">なろう（按综合评分）</span> ${nv.map(n=>esc(n[1])).join("、")}</p>`:""))}
-  <div class="analysis"><h3>以下为分析（不是来源原文）</h3>${e.appeal?`<p><b>受众诉求</b>　${esc(e.appeal)}</p>`:""}${e.pitfalls?`<p><b>雷点与疲劳点</b>　${esc(e.pitfalls)}</p>`:""}${e.sd?`<p><b>短剧适配</b>　${esc(e.sd)}</p>`:""}</div>
+  <div class="analysis"><h3>以下为分析（不是来源原文）</h3>${e.appeal?`<p><b>受众诉求</b>　${esc(e.appeal)}</p>`:""}${e.pitfalls?`<p><b>雷点与疲劳点</b>　${esc(e.pitfalls)}</p>`:""}${e.ua?`<p><b>编剧用法 · 动画</b>　${esc(e.ua)}</p>`:""}${e.un?`<p><b>编剧用法 · 轻小说</b>　${esc(e.un)}</p>`:""}</div>
   ${sec("来源",e.src.length?`<ul>${e.src.map(x=>`<li>${esc(x.name||"")}${x.title?`「${esc(x.title)}」`:""} ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">链接</a>`:""}</li>`).join("")}</ul>`:`<p class="sub">无外部来源。</p>`)}`}
 
 /* ---------- 路由 ---------- */
