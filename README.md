@@ -8,7 +8,7 @@
 - **MCP 服务器**：`mcp/server.py`，让 Claude 等 AI 客户端直接检索条目、打包创作参考（见下文「作为 MCP 使用」）
 - **许可**：CC BY-NC 4.0——转载、改编须署名，不可商用（见 `LICENSE`）
 
-> 公开仓库里**不含** `data/jp_acg.db`、`data/raw/` 的 API 原始数据和 `data/kb/sources/` 的百科原文（体积大，且是他站内容）。知识库条目在 `data/kb/entries/*.json`，可直接读；要得到 SQLite 成品，按文末「重新采集」跑一遍。在线浏览页由 `web/` 部署到 GitHub Pages。
+> 仓库里**不含** `data/jp_acg.db`、`data/raw/` 的 API 原始数据和 `data/kb/sources/` 的百科原文（体积大，且是他站内容）。知识库条目在 `data/kb/entries/*.json`，可直接读；要得到 SQLite 成品，按文末「重新采集」跑一遍。仓库为私有，浏览页只在本地打开。
 
 ## 知识库
 
@@ -48,7 +48,7 @@ FROM kb_entries WHERE name_ja='ざまぁ' OR aliases LIKE '%ざまぁ%';
 
 ## 作为 MCP 使用
 
-`mcp/server.py` 是一个 stdio MCP 服务器，只用 Python 标准库（3.9+），不需要装依赖。在仓库里运行时读 `web/data.js`；把这一个文件单独拷走也能用，首次调用时会从在线网页下载数据并缓存 7 天（环境变量 `JP_ACG_KB_DATA` 可指定数据文件）。
+`mcp/server.py` 是一个 stdio MCP 服务器，只用 Python 标准库（3.9+），不需要装依赖。在仓库里运行时读 `web/data.js`；把这一个文件单独拷走使用时，用环境变量 `JP_ACG_KB_DATA` 指定 `data.js` 的路径。
 
 Claude Code：
 

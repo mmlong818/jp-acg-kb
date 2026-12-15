@@ -98,12 +98,12 @@ for eid, tg in q("SELECT entry_id, tag_id FROM kb_entry_tags"):
 KBE = []
 for r in q("""SELECT id,name_zh,name_ja,name_en,aliases,dims,tier,grounding,definition,origin,elements,structure,variants,combos,works,
               appeal,pitfalls,usage_anime,usage_novel,parents,related,sources,pixiv_illust,pixiv_novel,weight,media,
-              module,sub,status,merged_into FROM kb_entries ORDER BY weight DESC"""):
+              module,sub,status,merged_into,examples FROM kb_entries ORDER BY weight DESC"""):
     KBE.append({"id": r[0], "zh": r[1], "ja": r[2], "en": r[3], "alias": json.loads(r[4]), "dims": r[5].split("/"), "tier": r[6], "g": r[7],
                 "def": r[8], "origin": r[9], "elements": json.loads(r[10]), "structure": json.loads(r[11]), "variants": json.loads(r[12]),
                 "combos": json.loads(r[13]), "works": json.loads(r[14]), "appeal": r[15], "pitfalls": r[16], "ua": r[17], "un": r[18],
                 "parents": json.loads(r[19]), "related": json.loads(r[20]), "src": json.loads(r[21]), "pi": r[22], "pn": r[23], "media": [m for m in (r[25] or "").split("/") if m],
-                "mod": r[26], "sub": r[27], "st": r[28], "merged": r[29],
+                "mod": r[26], "sub": r[27], "st": r[28], "merged": r[29], "ex": json.loads(r[30] or "[]"),
                 "tags": [t for t in etags[r[0]] if t in tags]})
 
 DB = {

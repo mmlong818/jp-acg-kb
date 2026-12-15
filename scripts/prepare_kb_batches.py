@@ -1,5 +1,8 @@
-"""把概念 + 取材原文 + 库内统计打包成给写作 agent 的批次文件 data/kb/batches/{A|B}NN.json。"""
-import json, os, re, sqlite3
+"""把概念 + 取材原文 + 库内统计打包成给写作 agent 的批次文件 data/kb/batches/{A|B|M|Y|X}NN.json。
+用法：python prepare_kb_batches.py            重打全部（会清空 batches/）
+      python prepare_kb_batches.py y x        只打 id 以 y / x 开头的概念（语言、行为模块），其他批次文件不动
+"""
+import json, os, re, sqlite3, sys
 from common import ROOT
 
 KB = os.path.join(ROOT, "data", "kb")
@@ -81,22 +84,28 @@ def mentions(ja, own_title):
             break
     return out
 
-items = {"A": [], "B": [], "M": []}   # M = 漫画/游戏/日剧/通用技法 的追加概念
+ONLY = [a.lower() for a in sys.argv[1:]]
+items = {"A": [], "B": [], "M": [], "Y": [], "X": []}   # M = 漫画/游戏/日剧/通用技法；Y = 语言；X = 行为
 for c in concepts:
+    if ONLY and c["id"][0] not in ONLY:
+        continue
     src = {}
     for d in os.listdir(os.path.join(KB, "sources")):
         p = os.path.join(KB, "sources", d, c["id"] + ".json")
         if os.path.isfile(p):
             src.update(json.load(open(p, encoding="utf-8")))
     nm = names.get(c["id"], {})
-    items["M" if c["id"].startswith("m") else c["tier"]].append({
+    key = c["id"][0].upper() if c["id"][0] in "mxy" else c["tier"]
+    items[key].append({
         "id": c["id"], "name_zh": c["name_zh"], "name_ja": nm.get("ja") or c["name_ja"], "name_en": c["name_en"], "dims": c["dims"], **({"media": c["media"]} if c.get("media") else {}),
+        **({"sub": c["sub"], "tier": c["tier"]} if c.get("sub") else {}),
         "sources": {**{k: src.get(k) for k in ("moegirl", "jawiki", "doujin", "pixiv", "anilist_def", "vndb_def") if src.get(k)},
                     **({"mentions": m} if (m := mentions(nm.get("ja") or c["name_ja"], None if c.get("wiki") else (src.get("jawiki") or {}).get("title"))) else {})},
         "db": db_facts(c)})
 os.makedirs(os.path.join(KB, "batches"), exist_ok=True)
 for f in os.listdir(os.path.join(KB, "batches")):
-    os.remove(os.path.join(KB, "batches", f))
+    if not ONLY or f[0].lower() in ONLY:
+        os.remove(os.path.join(KB, "batches", f))
 def trim(v, n):
     """B 档简写，取材原文每段截到 n 字，避免单批超出小模型上下文。"""
     if isinstance(v, str):
@@ -108,15 +117,15 @@ def trim(v, n):
     return v
 
 
-for x in items["B"]:
+for x in items["B"] + items["Y"] + items["X"]:
     x["sources"] = trim(x["sources"], 2500)
     if "mentions" in x["sources"]:
         x["sources"]["mentions"] = x["sources"]["mentions"][:3]
-for tier, size in (("A", 15), ("B", 20), ("M", 13)):
+for tier, size in (("A", 15), ("B", 20), ("M", 13), ("Y", 10), ("X", 10)):
     xs = items[tier]
     for i in range(0, len(xs), size):
         p = os.path.join(KB, "batches", f"{tier}{i // size + 1:02d}.json")
         json.dump(xs[i:i + size], open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(os.path.basename(p), len(xs[i:i + size]), round(os.path.getsize(p) / 1024), "KB")
 cov = lambda k: sum(1 for t in items.values() for x in t if k in x["sources"])
-print("coverage:", {k: cov(k) for k in ("moegirl", "jawiki", "doujin", "mentions", "pixiv", "anilist_def", "vndb_def")}, "of", len(concepts))
+print("coverage:", {k: cov(k) for k in ("moegirl", "jawiki", "doujin", "mentions", "pixiv", "anilist_def", "vndb_def")}, "of", sum(map(len, items.values())))

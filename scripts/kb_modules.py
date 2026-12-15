@@ -9,7 +9,7 @@
 MODULES = ["术语", "形式类型", "世界观", "角色", "语言", "行为", "套路", "编剧结构"]
 
 # 原维度 -> 默认模块
-DIM_DEFAULT = {"题材": "形式类型", "世界观": "世界观", "角色": "角色", "套路": "套路", "技法": "编剧结构"}
+DIM_DEFAULT = {"题材": "形式类型", "世界观": "世界观", "角色": "角色", "套路": "套路", "技法": "编剧结构", "语言": "语言", "行为": "行为"}
 
 # 不按默认归类的条目
 MODULE_OVERRIDE = {
@@ -100,5 +100,5 @@ def classify(c):
     elif module == "形式类型":
         sub = SUB.get(i, "题材类型")
     else:
-        sub = SUB.get(i, "")
+        sub = SUB.get(i) or c.get("sub", "")   # 语言、行为模块的子类写在概念表里（scripts/build_concepts_writing.py）
     return module, sub, ("存档" if i in _ARCH else "现役"), MERGE.get(i, "")

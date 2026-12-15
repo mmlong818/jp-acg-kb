@@ -383,6 +383,7 @@ function entryHtml(e){
   ${sec("构成要素",e.elements.length?`<ul>${li(e.elements)}</ul>`:"")}
   ${sec({编剧结构:"怎么用（做法与步骤）",术语:"怎么用（做法与步骤）",语言:"怎么用（做法与步骤）",角色:"典型登场方式与角色弧光",世界观:"设定规则与常见舞台装置"}[e.mod]||"典型剧情结构",e.structure.length?`<ol>${li(e.structure)}</ol>`:"")}
   ${sec("变体",e.variants.length?`<ul>${li(e.variants)}</ul>`:"")}
+  ${sec("示范（自写，非原作台词）",e.ex&&e.ex.length?`<ul>${li(e.ex)}</ul>`:"")}
   ${sec("常见搭配",e.combos.length?`<p class="rel">${e.combos.map(kbLink).join("、")}</p>`:"")}
   ${sec("来源提到的代表作",e.works.length?`<p>${e.works.map(esc).join("、")}</p>`:"")}
   ${sec("库内数据",data?`<table><tr><th>范围</th><th>2018–2026</th><th class="n">18–20</th><th class="n">24–26</th><th class="n">变化</th><th class="n">男性向</th><th class="n">女性向</th></tr>${data}</table>`:"")}

@@ -1,26 +1,18 @@
 """猫叔的日式二次元创作仓库 MCP 服务器（stdio，纯 Python 标准库，Python 3.9+）。
 
-数据：优先读仓库里的 web/data.js；单独拷走本文件使用时，从公开网页下载 data.js 并缓存。
+数据：读仓库里的 web/data.js；单独拷走本文件使用时，用环境变量 JP_ACG_KB_DATA 指定 data.js 的路径。
 用法见仓库 README「作为 MCP 使用」一节。许可：CC BY-NC 4.0（不可商用，转载署名）。
 """
-import json, os, re, sys, tempfile, time, urllib.request
+import json, os, re, sys
 
-REMOTE = "https://mmlong818.github.io/jp-acg-kb/data.js"
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data.js")
-CACHE = os.path.join(tempfile.gettempdir(), "jp-acg-kb-data.js")
 ATTRIBUTION = "来源：猫叔的日式二次元创作仓库 https://github.com/mmlong818/jp-acg-kb （CC BY-NC 4.0，转载请署名，不可商用）"
 GL = {"百科": "依据百科原文", "定义": "仅依据属性定义", "通识": "无来源原文，按通识撰写，需核对"}
 PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 
 def load():
-    path = os.environ.get("JP_ACG_KB_DATA") or (LOCAL if os.path.exists(LOCAL) else CACHE)
-    if path == CACHE and (not os.path.exists(CACHE) or time.time() - os.path.getmtime(CACHE) > 7 * 86400):
-        req = urllib.request.Request(REMOTE, headers={"User-Agent": "jp-acg-kb-mcp/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-        with open(CACHE, "wb") as f:
-            f.write(data)
+    path = os.environ.get("JP_ACG_KB_DATA") or LOCAL
     with open(path, encoding="utf-8") as f:
         s = f.read().strip()
     return json.loads(s[s.index("=") + 1:].rstrip(";"))
@@ -75,8 +67,8 @@ def md(e, full=True):
     if e["merged"]:
         L.append(f"这条与 {e['merged']} 重复，以那一条为准。")
     L.append("\n**定义**　" + e["def"])
-    secs = [("起源与演变", e.get("origin")), ("构成要素", e["elements"]), ("结构 / 用法", e["structure"]), ("变体", e["variants"]),
-            ("常见组合", e["combos"]), ("代表作", e["works"])] if full else [("构成要素", e["elements"]), ("结构 / 用法", e["structure"])]
+    secs = [("起源与演变", e.get("origin")), ("构成要素", e["elements"]), ("结构 / 用法", e["structure"]), ("变体", e["variants"]), ("示范（自写）", e.get("ex")),
+            ("常见组合", e["combos"]), ("代表作", e["works"])] if full else [("构成要素", e["elements"]), ("结构 / 用法", e["structure"]), ("示范（自写）", e.get("ex"))]
     secs += [("受众为什么喜欢（分析）", e.get("appeal")), ("常见雷区（分析）", e.get("pitfalls")),
              ("编剧用法·动画（分析）", e.get("ua")), ("编剧用法·轻小说（分析）", e.get("un"))]
     for title, v in secs:

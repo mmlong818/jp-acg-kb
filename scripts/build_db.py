@@ -64,7 +64,8 @@ CREATE TABLE kb_entries(        -- 知识库条目：编剧知识库 8 个模块
   media TEXT,                  -- 取材媒介：漫画 / 游戏 / 日剧 / 通用（只有按媒介追加的条目有值）
   module TEXT, sub TEXT,       -- 模块与子类，见 scripts/kb_modules.py
   status TEXT,                 -- 现役 / 存档
-  merged_into TEXT);           -- 重复条目指向保留的条目 id
+  merged_into TEXT,            -- 重复条目指向保留的条目 id
+  examples TEXT);              -- JSON 数组：语言、行为模块的自写示范
 CREATE TABLE kb_entry_tags(entry_id TEXT, tag_id INTEGER, PRIMARY KEY(entry_id, tag_id));  -- 条目 ↔ 统计标签
 CREATE TABLE tag_year_stats(   -- 预计算：标签 × 年 × 受众 的作品数与占比
   tag_id INTEGER, scope TEXT,  -- anime / manga / novel / narou_rank(季度榜上榜席位) / vn_char
@@ -284,12 +285,12 @@ if os.path.isdir(os.path.join(KBD, "entries")):
                 k = kb_norm(re.sub(r"[（(].*?[）)]", "", w))
                 (kept if k and (k in hay or k[:6] in hay) else dropped).append(w)
             e["works"] = kept
-            cur.execute("INSERT OR REPLACE INTO kb_entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            cur.execute("INSERT OR REPLACE INTO kb_entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 c["id"], c["name_zh"], e.get("name_ja") or nmap.get(c["id"], {}).get("ja") or c["name_ja"], c["name_en"], J(e.get("aliases")),
                 "/".join(c["dims"]), c["tier"], e.get("grounding"), e.get("definition"), e.get("origin"), J(e.get("elements")),
                 J(e.get("structure")), J(e.get("variants")), J(e.get("combos")), J(e.get("works")), an.get("appeal"), an.get("pitfalls"),
                 an.get("usage_anime"), an.get("usage_novel"), J(e.get("parents")), J(e.get("related")), J(e.get("sources")),
-                px.get("illustManga_total"), px.get("novel_total"), c["weight"], "/".join(c.get("media") or []), *kb_classify(c)))
+                px.get("illustManga_total"), px.get("novel_total"), c["weight"], "/".join(c.get("media") or []), *kb_classify(c), J(e.get("examples"))))
             for src in ("anilist", "narou", "vndb"):
                 for n in c[src]:
                     if (src, n) in tag_ids:

@@ -14512,5 +14512,2554 @@
   "media": [
    "日剧"
   ]
+ },
+ {
+  "name_zh": "第一人称(一人称)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "一人称",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "y001",
+  "tier": "A",
+  "sub": "人称",
+  "wiki": "日本語の一人称代名詞"
+ },
+ {
+  "name_zh": "俺(おれ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "俺",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "y002",
+  "tier": "A",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "僕(ぼく)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "僕",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "y003",
+  "tier": "A",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "私(わたし・わたくし)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "わたくし",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "y004",
+  "tier": "A",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "あたし",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "あたし",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "y005",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "ウチ(うち)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ウチ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "y006",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "わし",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "儂",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "y007",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "拙者",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "拙者",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "y008",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "妾(わらわ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "妾",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "y009",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "吾輩",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "吾輩",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "y010",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "余・朕(君主自称)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "余",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "y011",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "自分(じぶん)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "自分",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "y012",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "ボクっ娘",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ボクっ娘",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "y013",
+  "tier": "A",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "オレっ娘",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "オレっ娘",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "y014",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "第二人称(二人称)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "二人称",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "y015",
+  "tier": "A",
+  "sub": "人称",
+  "wiki": "二人称"
+ },
+ {
+  "name_zh": "お前",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "お前",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "y016",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "あんた",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "あんた",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "y017",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "貴様",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "貴様",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "y018",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "お主・そなた",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "お主",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "y019",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "君(きみ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "君",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "y020",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "てめえ",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "てめえ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "y021",
+  "tier": "B",
+  "sub": "人称"
+ },
+ {
+  "name_zh": "角色句尾(キャラ語尾)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "キャラ語尾",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "y022",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "のじゃ口调(のじゃロリ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "のじゃロリ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "y023",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "ですわ口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ですわ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "y024",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "っす口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "っす",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "y025",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "でござる口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ござる",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "y026",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "なのだ口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "なのだ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "y027",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "であります口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "であります",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "y028",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "にゃ等动物句尾",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "にゃ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 271,
+  "core": true,
+  "id": "y029",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "ですぅ口调(ぶりっ子)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ぶりっ子",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 270,
+  "core": true,
+  "id": "y030",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "アル口调(協和語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "協和語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 269,
+  "core": true,
+  "id": "y031",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "片言(カタコト)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "片言",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 268,
+  "core": true,
+  "id": "y032",
+  "tier": "A",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "机器人口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ロボット口調",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 267,
+  "core": true,
+  "id": "y033",
+  "tier": "B",
+  "sub": "句尾"
+ },
+ {
+  "name_zh": "役割語",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "役割語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 266,
+  "core": true,
+  "id": "y034",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "老人语(老人語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "老人語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 265,
+  "core": true,
+  "id": "y035",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "大小姐语(お嬢様言葉)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "お嬢様言葉",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 264,
+  "core": true,
+  "id": "y036",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "武士语(武家言葉)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "武家言葉",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 263,
+  "core": true,
+  "id": "y037",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "博士语(博士語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "博士語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 262,
+  "core": true,
+  "id": "y038",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "女性用语(女言葉)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "女言葉",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 261,
+  "core": true,
+  "id": "y039",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "男性用语(男言葉)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "男言葉",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 260,
+  "core": true,
+  "id": "y040",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "敬语(敬語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "敬語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 259,
+  "core": true,
+  "id": "y041",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "敬语角色(丁寧語キャラ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "丁寧語キャラ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 258,
+  "core": true,
+  "id": "y042",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "平辈口吻(タメ口)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "タメ口",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 257,
+  "core": true,
+  "id": "y043",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "不良口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ヤンキー口調",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 256,
+  "core": true,
+  "id": "y044",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "辣妹用语(ギャル語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ギャル語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 255,
+  "core": true,
+  "id": "y045",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "御宅族口调",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "オタク口調",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 254,
+  "core": true,
+  "id": "y046",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "中二病台词",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "中二病台詞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 253,
+  "core": true,
+  "id": "y047",
+  "tier": "A",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "幼儿语(幼児語)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "幼児語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 252,
+  "core": true,
+  "id": "y048",
+  "tier": "B",
+  "sub": "役割語"
+ },
+ {
+  "name_zh": "方言角色(方言キャラ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "方言キャラ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 251,
+  "core": true,
+  "id": "y049",
+  "tier": "A",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "关西腔角色(関西弁キャラ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "関西弁",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 250,
+  "core": true,
+  "id": "y050",
+  "tier": "A",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "京都腔(京言葉)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "京言葉",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 249,
+  "core": true,
+  "id": "y051",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "博多腔(博多弁)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "博多弁",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 248,
+  "core": true,
+  "id": "y052",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "广岛腔(広島弁)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "広島弁",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 247,
+  "core": true,
+  "id": "y053",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "东北腔(東北弁)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "東北弁",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 246,
+  "core": true,
+  "id": "y054",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "土佐腔(土佐弁)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "土佐弁",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 245,
+  "core": true,
+  "id": "y055",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "冲绳话(沖縄方言)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "沖縄方言",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 244,
+  "core": true,
+  "id": "y056",
+  "tier": "B",
+  "sub": "方言"
+ },
+ {
+  "name_zh": "称呼(呼び方)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "呼び方",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 243,
+  "core": true,
+  "id": "y057",
+  "tier": "A",
+  "sub": "称呼",
+  "wiki": "呼称"
+ },
+ {
+  "name_zh": "敬称后缀(さん・くん・ちゃん・様)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "敬称",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 242,
+  "core": true,
+  "id": "y058",
+  "tier": "A",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "直呼其名(呼び捨て)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "呼び捨て",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 241,
+  "core": true,
+  "id": "y059",
+  "tier": "A",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "从姓到名的称呼变化(名前呼び)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "名前呼び",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 240,
+  "core": true,
+  "id": "y060",
+  "tier": "A",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "绰号(あだ名)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "あだ名",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 239,
+  "core": true,
+  "id": "y061",
+  "tier": "B",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "兄姐称呼的变体(お兄ちゃん等)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "お兄ちゃん",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 238,
+  "core": true,
+  "id": "y062",
+  "tier": "A",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "主从称呼(ご主人様・お嬢様)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ご主人様",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 237,
+  "core": true,
+  "id": "y063",
+  "tier": "B",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "师父称呼(師匠)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "師匠",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 236,
+  "core": true,
+  "id": "y064",
+  "tier": "B",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "大哥大姐称呼(アニキ・姐御)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "アニキ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 235,
+  "core": true,
+  "id": "y065",
+  "tier": "B",
+  "sub": "称呼"
+ },
+ {
+  "name_zh": "口癖",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "口癖",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 234,
+  "core": true,
+  "id": "y066",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "名乘口上(名乗り)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "名乗り",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 233,
+  "core": true,
+  "id": "y067",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "咏唱(詠唱)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "詠唱",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 232,
+  "core": true,
+  "id": "y068",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "喊招式名(技名を叫ぶ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "技名",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 231,
+  "core": true,
+  "id": "y069",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "撂狠话(捨て台詞)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "捨て台詞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 230,
+  "core": true,
+  "id": "y070",
+  "tier": "B",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "傲娇台词(べ、別に)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "べ、別に",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 229,
+  "core": true,
+  "id": "y071",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "反派台词(悪役の台詞)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "悪役台詞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 228,
+  "core": true,
+  "id": "y072",
+  "tier": "B",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "心中吐槽(心の中のツッコミ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "心の声",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 227,
+  "core": true,
+  "id": "y073",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "口误与吃螺丝(噛む)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "噛む",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 226,
+  "core": true,
+  "id": "y074",
+  "tier": "B",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "结巴(どもり)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "どもり",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 225,
+  "core": true,
+  "id": "y075",
+  "tier": "B",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "沉默与省略号(三点リーダー)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "三点リーダー",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 224,
+  "core": true,
+  "id": "y076",
+  "tier": "A",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "自言自语(独り言)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "独り言",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 223,
+  "core": true,
+  "id": "y077",
+  "tier": "B",
+  "sub": "台词"
+ },
+ {
+  "name_zh": "注音假名(ルビ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "ルビ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 222,
+  "core": true,
+  "id": "y078",
+  "tier": "A",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "借字注音(当て字)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "当て字",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 221,
+  "core": true,
+  "id": "y079",
+  "tier": "A",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "着重号(傍点)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "傍点",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 220,
+  "core": true,
+  "id": "y080",
+  "tier": "B",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "括号的分用(「」と『』)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "鉤括弧",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 219,
+  "core": true,
+  "id": "y081",
+  "tier": "B",
+  "sub": "文字表现",
+  "wiki": "括弧"
+ },
+ {
+  "name_zh": "长音与小字(ねぇ〜っ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "小書き文字",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 218,
+  "core": true,
+  "id": "y082",
+  "tier": "B",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "符号与颜文字(♡・☆)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "顔文字",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 217,
+  "core": true,
+  "id": "y083",
+  "tier": "B",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "一人称叙述(一人称小説)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "一人称小説",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 216,
+  "core": true,
+  "id": "y084",
+  "tier": "A",
+  "sub": "文字表现",
+  "wiki": "一人称小説"
+ },
+ {
+  "name_zh": "地の文的口语化",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "地の文",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 215,
+  "core": true,
+  "id": "y085",
+  "tier": "A",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "造语与异世界语",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "造語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 214,
+  "core": true,
+  "id": "y086",
+  "tier": "B",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "外语注音(カタカナ語ルビ)",
+  "dims": [
+   "语言"
+  ],
+  "name_ja": "カタカナ語",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 213,
+  "core": true,
+  "id": "y087",
+  "tier": "B",
+  "sub": "文字表现"
+ },
+ {
+  "name_zh": "脸红(赤面)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "赤面",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "x001",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "抬眼看(上目遣い)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "上目遣い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "x002",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "半眯眼(ジト目)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ジト目",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "x003",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "泪眼(涙目)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "涙目",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "x004",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "得意脸(ドヤ顔)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ドヤ顔",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "x005",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "鼓腮(ぷくー)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ぷくー",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "x006",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "别开视线(目をそらす)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "目をそらす",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "x007",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "扯袖子(袖クイ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "袖クイ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "x008",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "摸头(頭ナデナデ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "頭なでなで",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "x009",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "膝枕",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "膝枕",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "x010",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "喂食(あーん)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "あーん",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "x011",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "抬下巴(顎クイ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "顎クイ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "x012",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "牵手(手繋ぎ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "手繋ぎ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "x013",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "恋人牵手(恋人繋ぎ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "恋人繋ぎ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "x014",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "间接接吻(間接キス)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "間接キス",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "x015",
+  "tier": "A",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "拥抱扑倒(抱きつき)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "抱きつき",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "x016",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "流鼻血(興奮表現)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "鼻血",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "x017",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "下跪道歉(土下座)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "土下座",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "x018",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "叉腰挺胸(えっへん)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "えっへん",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "x019",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "冷笑与狞笑(不敵な笑み)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "不敵な笑み",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "x020",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "高笑(悪役の高笑い)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "高笑い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "x021",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "叹气",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ため息",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "x022",
+  "tier": "B",
+  "sub": "表情动作"
+ },
+ {
+  "name_zh": "掩饰害羞(照れ隠し)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "照れ隠し",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "x023",
+  "tier": "A",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "迟钝(鈍感)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "鈍感",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "x024",
+  "tier": "A",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "听不见的主角(難聴系主人公)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "難聴系主人公",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "x025",
+  "tier": "A",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "吃醋的表现(ヤキモチ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ヤキモチ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "x026",
+  "tier": "A",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "恼羞成怒(逆ギレ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "逆ギレ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "x027",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "慌乱失措(あたふた)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "あたふた",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "x028",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "口是心非(素直になれない)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "素直になれない",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 271,
+  "core": true,
+  "id": "x029",
+  "tier": "A",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "自爆(墓穴を掘る)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "墓穴を掘る",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 270,
+  "core": true,
+  "id": "x030",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "脑补暴走(妄想暴走)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "妄想",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 269,
+  "core": true,
+  "id": "x031",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "心事写在脸上(顔に出る)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "顔に出る",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 268,
+  "core": true,
+  "id": "x032",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "晕倒(気絶)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "気絶",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 267,
+  "core": true,
+  "id": "x033",
+  "tier": "B",
+  "sub": "反应"
+ },
+ {
+  "name_zh": "欢喜冤家(喧嘩するほど仲がいい)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "喧嘩するほど仲がいい",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 266,
+  "core": true,
+  "id": "x034",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "戏弄(からかい)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "からかい",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 265,
+  "core": true,
+  "id": "x035",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "爱照顾人(世話焼き)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "世話焼き",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 264,
+  "core": true,
+  "id": "x036",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "投喂(餌付け)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "餌付け",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 263,
+  "core": true,
+  "id": "x037",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "较劲(張り合う)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ライバル心",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 262,
+  "core": true,
+  "id": "x038",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "主从互动(主従関係)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "主従",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 261,
+  "core": true,
+  "id": "x039",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "年上的逗弄(お姉さんムーブ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "お姉さん",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 260,
+  "core": true,
+  "id": "x040",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "被天然呆耍得团团转(振り回される)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "振り回される",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 259,
+  "core": true,
+  "id": "x041",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "抓把柄(弱みを握る)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "弱みを握る",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 258,
+  "core": true,
+  "id": "x042",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "共享秘密(秘密の共有)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "秘密の共有",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 257,
+  "core": true,
+  "id": "x043",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "打赌与惩罚游戏(罰ゲーム)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "罰ゲーム",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 256,
+  "core": true,
+  "id": "x044",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "吐槽役(ツッコミ役)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "ツッコミ役",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 255,
+  "core": true,
+  "id": "x045",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "解说役(解説役)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "解説役",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 254,
+  "core": true,
+  "id": "x046",
+  "tier": "A",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "惊讶役(驚き役)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "リアクション芸",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 253,
+  "core": true,
+  "id": "x047",
+  "tier": "B",
+  "sub": "互动"
+ },
+ {
+  "name_zh": "第一印象最差(第一印象最悪)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "第一印象最悪",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 252,
+  "core": true,
+  "id": "x048",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "开始在意(意識し始める)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "意識し始める",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 251,
+  "core": true,
+  "id": "x049",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "察觉心意(恋の自覚)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "恋の自覚",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 250,
+  "core": true,
+  "id": "x050",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "称呼变化事件(名前呼びイベント)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "名前呼びイベント",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 249,
+  "core": true,
+  "id": "x051",
+  "tier": "B",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "交往后的变化(付き合ってから)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "付き合ってから",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 248,
+  "core": true,
+  "id": "x052",
+  "tier": "B",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "修罗场",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "修羅場",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 247,
+  "core": true,
+  "id": "x053",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "和解(仲直り)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "仲直り",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 246,
+  "core": true,
+  "id": "x054",
+  "tier": "B",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "成为同伴(仲間になる)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "仲間になる",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 245,
+  "core": true,
+  "id": "x055",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "敌人变朋友(昨日の敵は今日の友)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "昨日の敵は今日の友",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 244,
+  "core": true,
+  "id": "x056",
+  "tier": "A",
+  "sub": "关系推进"
+ },
+ {
+  "name_zh": "隐藏实力(実力を隠す)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "実力隠し",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 243,
+  "core": true,
+  "id": "x057",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "绝境觉醒(覚醒)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "覚醒",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 242,
+  "core": true,
+  "id": "x058",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "因怒觉醒(怒りで覚醒)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "怒りの覚醒",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 241,
+  "core": true,
+  "id": "x059",
+  "tier": "B",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "背靠背(背中合わせ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "背中合わせ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 240,
+  "core": true,
+  "id": "x060",
+  "tier": "B",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "挺身相护(庇う)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "庇う",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 239,
+  "core": true,
+  "id": "x061",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "强者的从容(強者の余裕)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "強者の余裕",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 238,
+  "core": true,
+  "id": "x062",
+  "tier": "B",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "小人物行径(小物ムーブ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "小物",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 237,
+  "core": true,
+  "id": "x063",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "垫脚石(噛ませ犬)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "噛ませ犬",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 236,
+  "core": true,
+  "id": "x064",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "反派求饶(命乞い)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "命乞い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 235,
+  "core": true,
+  "id": "x065",
+  "tier": "B",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "幕后黑手的鼓掌(黒幕ムーブ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "黒幕",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 234,
+  "core": true,
+  "id": "x066",
+  "tier": "A",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "舍身一击(捨て身)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "捨て身",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 233,
+  "core": true,
+  "id": "x067",
+  "tier": "B",
+  "sub": "战斗行动"
+ },
+ {
+  "name_zh": "黑暗料理(メシマズ)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "メシマズ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 232,
+  "core": true,
+  "id": "x068",
+  "tier": "A",
+  "sub": "日常习性"
+ },
+ {
+  "name_zh": "路痴(方向音痴)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "方向音痴",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 231,
+  "core": true,
+  "id": "x069",
+  "tier": "B",
+  "sub": "日常习性"
+ },
+ {
+  "name_zh": "叼面包撞拐角(遅刻遅刻)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "食パンをくわえて",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 230,
+  "core": true,
+  "id": "x070",
+  "tier": "A",
+  "sub": "日常习性"
+ },
+ {
+  "name_zh": "起床困难(寝起きが悪い)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "寝起きが悪い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 229,
+  "core": true,
+  "id": "x071",
+  "tier": "B",
+  "sub": "日常习性"
+ },
+ {
+  "name_zh": "早口说喜欢的东西(オタク早口)",
+  "dims": [
+   "行为"
+  ],
+  "name_ja": "オタク早口",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 228,
+  "core": true,
+  "id": "x072",
+  "tier": "B",
+  "sub": "日常习性"
  }
 ]
