@@ -1,5 +1,5 @@
 """校验撰写好的条目文件 data/kb/entries/<批次>.json 是否符合 WRITING_GUIDE.md。
-用法：python -X utf8 check_kb_entries.py Y01 [Y02 …]；不带参数时校验全部 Y、X 批次和尚未合并的 U 批次。有问题时退出码为 1。
+用法：python -X utf8 check_kb_entries.py Y01 [Y02 …]；不带参数时校验全部 Y、X、S、W、T、P 批次和尚未合并的 U 批次。有问题时退出码为 1。
 """
 import glob, json, os, re, sys
 from common import ROOT
@@ -67,9 +67,9 @@ def check(batch):
         an = e.get("analysis") or {}
         if "short_drama" in an:
             errs.append(f"{tag}: 还在写 short_drama")
-        if batch[0] in "YX":
+        if batch[0] in "YXSWTP":
             ex = e.get("examples") or []
-            if not 3 <= len(ex) <= 6:
+            if batch[0] in "YX" and not 3 <= len(ex) <= 6:
                 errs.append(f"{tag}: examples 应为 3–6 项，现有 {len(ex)}")
             for x in ex:   # 日文示范句要带中文意思：至少两组括号（中文意思）（说话人）
                 if len(re.findall(r"[ぁ-ゖ]", x)) >= 3 and not re.search(r"（[^（）]+）\s*（[^（）]+）\s*$", x):
@@ -89,7 +89,7 @@ def check(batch):
     return errs
 
 
-batches = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(KB, "batches", "[YX]*.json")) + glob.glob(os.path.join(KB, "entries", "U*.json")))
+batches = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(KB, "batches", "[YXSWTP]*.json")) + glob.glob(os.path.join(KB, "entries", "U*.json")))
 allerr = [x for b in batches for x in check(b)]
 print("\n".join(allerr) if allerr else f"OK：{len(batches)} 个批次全部通过")
 sys.exit(1 if allerr else 0)

@@ -17061,5 +17061,2421 @@
   "id": "x072",
   "tier": "B",
   "sub": "日常习性"
+ },
+ {
+  "name_zh": "系列构成(シリーズ構成)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "シリーズ構成",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "s001",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "一季十二集的构成(1クール構成)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "1クール",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "s002",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "两季与分割两季(2クール・分割2クール)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "2クール",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "s003",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "第一集(第1話)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "第1話",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "s004",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "第三集定去留(3話切り)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "3話切り",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "s005",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "单集分段(Aパート・Bパート)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "Aパート",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "s006",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "片尾彩蛋(Cパート)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "Cパート",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "s007",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "转场卡(アイキャッチ)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "アイキャッチ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "s008",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "日常回",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "日常回",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "s009",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "上下集(前後編)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "前後編",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "s010",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "过去篇(過去編)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "過去編",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "s011",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "纵轴与横轴(縦軸・横軸)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "縦軸",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "s012",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "分场大纲(箱書き)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "箱書き",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "s013",
+  "tier": "A",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "梗概(シノプシス)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "シノプシス",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "s014",
+  "tier": "B",
+  "sub": "系列与单集"
+ },
+ {
+  "name_zh": "卷的构成(巻構成)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "巻構成",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "s015",
+  "tier": "A",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "单卷完结与系列化",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "一巻完結",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "s016",
+  "tier": "B",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "分章(章立て)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "章立て",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "s017",
+  "tier": "B",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "序章与尾声(プロローグ・エピローグ)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "プロローグ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "s018",
+  "tier": "B",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "开篇钩子(つかみ)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "つかみ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "s019",
+  "tier": "A",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "网文连载的单话(Web連載の一話)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "Web連載",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "s020",
+  "tier": "A",
+  "sub": "卷与章"
+ },
+ {
+  "name_zh": "视点(視点)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "視点",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "s021",
+  "tier": "A",
+  "sub": "视点与叙述"
+ },
+ {
+  "name_zh": "三人称叙述(三人称小説)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "三人称小説",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "s022",
+  "tier": "B",
+  "sub": "视点与叙述"
+ },
+ {
+  "name_zh": "视点切换(視点切り替え)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "視点切り替え",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "s023",
+  "tier": "B",
+  "sub": "视点与叙述"
+ },
+ {
+  "name_zh": "冲突(葛藤)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "葛藤",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "s024",
+  "tier": "A",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "目标与阻碍",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "目的と障害",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "s025",
+  "tier": "A",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "动机(動機)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "動機",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "s026",
+  "tier": "B",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "角色弧光(キャラクターアーク)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "キャラクターアーク",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "s027",
+  "tier": "A",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "副线(サブプロット)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "サブプロット",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "s028",
+  "tier": "A",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "中点(ミッドポイント)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "ミッドポイント",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 271,
+  "core": true,
+  "id": "s029",
+  "tier": "B",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "高潮(山場)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "山場",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 270,
+  "core": true,
+  "id": "s030",
+  "tier": "A",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "看点(見せ場)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "見せ場",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 269,
+  "core": true,
+  "id": "s031",
+  "tier": "B",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "余韵(余韻)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "余韻",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 268,
+  "core": true,
+  "id": "s032",
+  "tier": "B",
+  "sub": "剧作要素"
+ },
+ {
+  "name_zh": "紧张与缓和(緊張と緩和)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "緊張と緩和",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 267,
+  "core": true,
+  "id": "s033",
+  "tier": "A",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "节奏(テンポ)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "テンポ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 266,
+  "core": true,
+  "id": "s034",
+  "tier": "A",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "停顿(間)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "間",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 265,
+  "core": true,
+  "id": "s035",
+  "tier": "B",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "说明台词(説明台詞)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "説明台詞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 264,
+  "core": true,
+  "id": "s036",
+  "tier": "A",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "设定倾倒(インフォダンプ)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "インフォダンプ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 263,
+  "core": true,
+  "id": "s037",
+  "tier": "B",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "篇幅(尺)",
+  "dims": [
+   "技法"
+  ],
+  "name_ja": "尺",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 262,
+  "core": true,
+  "id": "s038",
+  "tier": "B",
+  "sub": "节奏与信息"
+ },
+ {
+  "name_zh": "魔力(マナ)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "魔力",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "w001",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "魔法阵(魔法陣)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "魔法陣",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "w002",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "结界(結界)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "結界",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "w003",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "精灵(精霊)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "精霊",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "w004",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "契约(契約)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "契約",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "w005",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "加护与祝福(加護)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "加護",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "w006",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "称号(称号)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "称号",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "w007",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "魔石(魔石)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "魔石",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "w008",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "魔道具(魔道具)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "魔道具",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "w009",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "药水(ポーション)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "ポーション",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "w010",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "回复魔法(回復魔法)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "回復魔法",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "w011",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "封印(封印)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "封印",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "w012",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "爵位(爵位)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "爵位",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "w013",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "骑士团(騎士団)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "騎士団",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "w014",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "身份制度(身分制度)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "身分制度",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "w015",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "货币(通貨)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "通貨",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "w016",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "种族(種族)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "種族",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "w017",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "异能(異能)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "異能",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "w018",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "能力的代价与限制(制約)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "制約",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "w019",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "学园序列(学園カースト)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "スクールカースト",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "w020",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "学生会(生徒会)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "生徒会",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "w021",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "转生的机制(女神と転生)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "転生特典",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "w022",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "世界规则(世界の理)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "世界の理",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "w023",
+  "tier": "A",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "文明水平(文明レベル)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "文明レベル",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "w024",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "交通与移动(移動手段)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "移動手段",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "w025",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "历法与季节(暦)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "暦",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "w026",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "食文化(食文化)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "食文化",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "w027",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "机体(ロボット)",
+  "dims": [
+   "世界观"
+  ],
+  "name_ja": "ロボットアニメ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "w028",
+  "tier": "B",
+  "sub": "子系统"
+ },
+ {
+  "name_zh": "原作",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "原作",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "t001",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "原创动画(オリジナルアニメ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "オリジナルアニメ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "t002",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "制作委员会(製作委員会)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "製作委員会",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "t003",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "脚本(脚本家)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "脚本家",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "t004",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "监督(監督)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "監督",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "t005",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "分镜(絵コンテ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "絵コンテ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "t006",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "作画崩坏(作画崩壊)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "作画崩壊",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "t007",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "配音录制(アフレコ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "アフレコ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "t008",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "深夜动画(深夜アニメ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "深夜アニメ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "t009",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "霸权动画(覇権アニメ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "覇権アニメ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "t010",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "动画原创剧情(アニオリ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "アニオリ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "t011",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "原作改编(原作改変)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "原作改変",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "t012",
+  "tier": "A",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "原作储备(原作ストック)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "原作ストック",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "t013",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "剧场版(劇場版)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "劇場版",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "t014",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "光盘销量(円盤)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "円盤",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "t015",
+  "tier": "B",
+  "sub": "动画制作"
+ },
+ {
+  "name_zh": "文库品牌(レーベル)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "レーベル",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "t016",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "新人奖(新人賞)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "新人賞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "t017",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "责任编辑(担当編集)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "担当編集",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "t018",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "出书(書籍化)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "書籍化",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "t019",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "小说投稿网站(小説投稿サイト)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "小説投稿サイト",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "t020",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "排行榜(ランキング)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "ランキング",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "t021",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "收藏与评分(ブックマーク)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "ブックマーク",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "t022",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "更新频率(更新頻度)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "更新頻度",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "t023",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "书下内容(書き下ろし)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "書き下ろし",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "t024",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "插画家(イラストレーター)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "イラストレーター",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "t025",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "卷首彩页(口絵)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "口絵",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "t026",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "封面与书腰(表紙・帯)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "帯",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "t027",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "简介(あらすじ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "あらすじ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "t028",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "长标题(長文タイトル)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "長文タイトル",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 271,
+  "core": true,
+  "id": "t029",
+  "tier": "A",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "重印(重版)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "重版",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 270,
+  "core": true,
+  "id": "t030",
+  "tier": "B",
+  "sub": "出版与网文"
+ },
+ {
+  "name_zh": "模板(テンプレ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "テンプレ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 269,
+  "core": true,
+  "id": "t031",
+  "tier": "A",
+  "sub": "创作用语"
+ },
+ {
+  "name_zh": "角色立住(キャラ立ち)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "キャラ立ち",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 268,
+  "core": true,
+  "id": "t032",
+  "tier": "A",
+  "sub": "创作用语"
+ },
+ {
+  "name_zh": "角色崩坏(キャラ崩壊)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "キャラ崩壊",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 267,
+  "core": true,
+  "id": "t033",
+  "tier": "A",
+  "sub": "创作用语"
+ },
+ {
+  "name_zh": "设定资料(設定資料)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "設定資料",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 266,
+  "core": true,
+  "id": "t034",
+  "tier": "B",
+  "sub": "创作用语"
+ },
+ {
+  "name_zh": "元叙事(メタフィクション)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "メタフィクション",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 265,
+  "core": true,
+  "id": "t035",
+  "tier": "B",
+  "sub": "创作用语"
+ },
+ {
+  "name_zh": "剧透(ネタバレ)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "ネタバレ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 264,
+  "core": true,
+  "id": "t036",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "郁展开(鬱展開)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "鬱展開",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 263,
+  "core": true,
+  "id": "t037",
+  "tier": "A",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "胸糟(胸糞)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "胸糞",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 262,
+  "core": true,
+  "id": "t038",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "尊い",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "尊い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 261,
+  "core": true,
+  "id": "t039",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "エモい",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "エモい",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 260,
+  "core": true,
+  "id": "t040",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "雷点(地雷)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "地雷",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 259,
+  "core": true,
+  "id": "t041",
+  "tier": "A",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "解释不一致(解釈違い)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "解釈違い",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 258,
+  "core": true,
+  "id": "t042",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "官方最大手(公式が最大手)",
+  "dims": [
+   "术语"
+  ],
+  "name_ja": "公式が最大手",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 257,
+  "core": true,
+  "id": "t043",
+  "tier": "B",
+  "sub": "受众用语"
+ },
+ {
+  "name_zh": "文化祭篇(文化祭)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "文化祭",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 299,
+  "core": true,
+  "id": "p001",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "体育祭",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "体育祭",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 298,
+  "core": true,
+  "id": "p002",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "修学旅行篇",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "修学旅行",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 297,
+  "core": true,
+  "id": "p003",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "暑假与合宿(夏合宿)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "夏合宿",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 296,
+  "core": true,
+  "id": "p004",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "考试篇(試験)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "テスト勉強",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 295,
+  "core": true,
+  "id": "p005",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "学生会选举(生徒会選挙)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "生徒会選挙",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 294,
+  "core": true,
+  "id": "p006",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "大赛篇(トーナメント編)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "トーナメント",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 293,
+  "core": true,
+  "id": "p007",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "招募同伴(仲間集め)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "仲間集め",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 292,
+  "core": true,
+  "id": "p008",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "潜入敌营(潜入)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "潜入",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 291,
+  "core": true,
+  "id": "p009",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "同伴决裂(仲間割れ)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "仲間割れ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 290,
+  "core": true,
+  "id": "p010",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "黑化篇(闇堕ち)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "闇堕ち",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 289,
+  "core": true,
+  "id": "p011",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "最终决战(最終決戦)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "最終決戦",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 288,
+  "core": true,
+  "id": "p012",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "宿敌共斗(共闘)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "共闘",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 287,
+  "core": true,
+  "id": "p013",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "对手登场(ライバル登場)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "ライバル",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 286,
+  "core": true,
+  "id": "p014",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "师父之死(師匠の死)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "師匠キャラ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 285,
+  "core": true,
+  "id": "p015",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "同伴之死(仲間の死)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "仲間の死",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 284,
+  "core": true,
+  "id": "p016",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "败北(敗北イベント)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "負けイベント",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 283,
+  "core": true,
+  "id": "p017",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "身份暴露(正体バレ)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "正体バレ",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 282,
+  "core": true,
+  "id": "p018",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "毕业与离别(卒業)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "卒業",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 281,
+  "core": true,
+  "id": "p019",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "转学与搬家(転校)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "転校",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 280,
+  "core": true,
+  "id": "p020",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "回老家(帰省)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "帰省",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 279,
+  "core": true,
+  "id": "p021",
+  "tier": "B",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "夏日祭与烟花大会(夏祭り)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "夏祭り",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 278,
+  "core": true,
+  "id": "p022",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "试胆大会(肝試し)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "肝試し",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 277,
+  "core": true,
+  "id": "p023",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "圣诞节(クリスマス)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "クリスマス回",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 276,
+  "core": true,
+  "id": "p024",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "情人节(バレンタイン)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "バレンタイン",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 275,
+  "core": true,
+  "id": "p025",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "新年参拜(初詣)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "初詣",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 274,
+  "core": true,
+  "id": "p026",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "生日(誕生日)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "誕生日",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 273,
+  "core": true,
+  "id": "p027",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "约会(デート)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "デート",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 272,
+  "core": true,
+  "id": "p028",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "过夜(お泊まり)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "お泊まり",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 271,
+  "core": true,
+  "id": "p029",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "看病",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "看病",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 270,
+  "core": true,
+  "id": "p030",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "躲雨(雨宿り)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "雨宿り",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 269,
+  "core": true,
+  "id": "p031",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "停电",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "停電",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 268,
+  "core": true,
+  "id": "p032",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "两人遇险(遭難)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "遭難",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 267,
+  "core": true,
+  "id": "p033",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "做饭(手料理)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "手料理",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 266,
+  "core": true,
+  "id": "p034",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "学习会(勉強会)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "勉強会",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 265,
+  "core": true,
+  "id": "p035",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "放学路上(帰り道)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "帰り道",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 264,
+  "core": true,
+  "id": "p036",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "天台(屋上)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "屋上",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 263,
+  "core": true,
+  "id": "p037",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "保健室",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "保健室",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 262,
+  "core": true,
+  "id": "p038",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "约定(約束)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "約束",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 261,
+  "core": true,
+  "id": "p039",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "决战前夜",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "決戦前夜",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 260,
+  "core": true,
+  "id": "p040",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "宣战(宣戦布告)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "宣戦布告",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 259,
+  "core": true,
+  "id": "p041",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "告白的回答保留",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "返事保留",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 258,
+  "core": true,
+  "id": "p042",
+  "tier": "B",
+  "sub": "场景"
  }
 ]

@@ -85,7 +85,8 @@ def mentions(ja, own_title):
     return out
 
 ONLY = [a.lower() for a in sys.argv[1:]]
-items = {"A": [], "B": [], "M": [], "Y": [], "X": []}   # M = 漫画/游戏/日剧/通用技法；Y = 语言；X = 行为
+items = {"A": [], "B": [], "M": [], "Y": [], "X": [], "S": [], "W": [], "T": [], "P": []}
+# M = 漫画/游戏/日剧/通用技法；Y = 语言；X = 行为；S = 编剧结构；W = 世界观子系统；T = 术语；P = 套路篇章与场景
 for c in concepts:
     if ONLY and c["id"][0] not in ONLY:
         continue
@@ -95,7 +96,7 @@ for c in concepts:
         if os.path.isfile(p):
             src.update(json.load(open(p, encoding="utf-8")))
     nm = names.get(c["id"], {})
-    key = c["id"][0].upper() if c["id"][0] in "mxy" else c["tier"]
+    key = c["id"][0].upper() if c["id"][0] in "mxyswtp" else c["tier"]
     items[key].append({
         "id": c["id"], "name_zh": c["name_zh"], "name_ja": nm.get("ja") or c["name_ja"], "name_en": c["name_en"], "dims": c["dims"], **({"media": c["media"]} if c.get("media") else {}),
         **({"sub": c["sub"], "tier": c["tier"]} if c.get("sub") else {}),
@@ -117,11 +118,11 @@ def trim(v, n):
     return v
 
 
-for x in items["B"] + items["Y"] + items["X"]:
+for x in items["B"] + items["Y"] + items["X"] + items["S"] + items["W"] + items["T"] + items["P"]:
     x["sources"] = trim(x["sources"], 2500)
     if "mentions" in x["sources"]:
         x["sources"]["mentions"] = x["sources"]["mentions"][:3]
-for tier, size in (("A", 15), ("B", 20), ("M", 13), ("Y", 10), ("X", 10)):
+for tier, size in (("A", 15), ("B", 20), ("M", 13), ("Y", 10), ("X", 10), ("S", 10), ("W", 10), ("T", 11), ("P", 11)):
     xs = items[tier]
     for i in range(0, len(xs), size):
         p = os.path.join(KB, "batches", f"{tier}{i // size + 1:02d}.json")
