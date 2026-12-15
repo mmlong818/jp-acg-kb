@@ -260,6 +260,13 @@ if os.path.isdir(os.path.join(KBD, "entries")):
             arr = json.load(open(os.path.join(KBD, "entries", fn), encoding="utf-8"))
         except Exception as e:
             print("  bad entries file", fn, e); continue
+        batch_src = ""
+        for e in arr:
+            for d in os.listdir(os.path.join(KBD, "sources")):
+                fp = os.path.join(KBD, "sources", d, str(e.get("id")) + ".json")
+                if os.path.isfile(fp):
+                    batch_src += json.dumps(json.load(open(fp, encoding="utf-8")), ensure_ascii=False)
+        batch_src = kb_norm(batch_src)
         for e in arr:
             c = cmap.get(e.get("id"))
             if not c or not e.get("definition"):
@@ -274,16 +281,14 @@ if os.path.isdir(os.path.join(KBD, "entries")):
                     t = re.sub(r"^[「『]|[」』]$", "", s.get("title") or "")
                     s["url"] = "https://www.pixiv.net/tags/" + urllib.parse.quote(t) if t else ""
             # 代表作只保留能在取材原文里找到的，找不到的视为撰写时凭记忆补的，剔除
-            own = ""
-            for d in os.listdir(os.path.join(KBD, "sources")):
-                fp = os.path.join(KBD, "sources", d, c["id"] + ".json")
-                if os.path.isfile(fp):
-                    own += json.dumps(json.load(open(fp, encoding="utf-8")), ensure_ascii=False)
-            hay = umb + kb_norm(own)
+            # 取材范围：本条来源 + 同批其他概念的来源（允许借用同批来源）
+            hay = umb + batch_src
             kept = []
             for w in e.get("works") or []:
-                k = kb_norm(re.sub(r"[（(].*?[）)]", "", w))
-                (kept if k and (k in hay or k[:6] in hay) else dropped).append(w)
+                # 写法「日文原名（中文译名）」：原名或括号里的译名任一能在原文里找到即可
+                names = [re.sub(r"[（(].*?[）)]", "", w)] + re.findall(r"[（(](.*?)[）)]", w)
+                ks = [kb_norm(n) for n in names if kb_norm(n)]
+                (kept if any(k in hay or k[:6] in hay for k in ks) else dropped).append(w)
             e["works"] = kept
             cur.execute("INSERT OR REPLACE INTO kb_entries VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 c["id"], c["name_zh"], e.get("name_ja") or nmap.get(c["id"], {}).get("ja") or c["name_ja"], c["name_en"], J(e.get("aliases")),
