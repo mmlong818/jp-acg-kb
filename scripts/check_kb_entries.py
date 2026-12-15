@@ -1,5 +1,5 @@
 """校验撰写好的条目文件 data/kb/entries/<批次>.json 是否符合 WRITING_GUIDE.md。
-用法：python -X utf8 check_kb_entries.py Y01 [Y02 …]；不带参数时校验全部 Y、X 批次。有问题时退出码为 1。
+用法：python -X utf8 check_kb_entries.py Y01 [Y02 …]；不带参数时校验全部 Y、X 批次和尚未合并的 U 批次。有问题时退出码为 1。
 """
 import glob, json, os, re, sys
 from common import ROOT
@@ -18,6 +18,27 @@ def body_len(e):
     return len(CJK.findall("".join(parts)))
 
 
+def check_usage(batch, out, inp):
+    """U 批次：只含 id、usage_anime、usage_novel 三个键。"""
+    errs = []
+    got = [e.get("id") for e in out]
+    if sorted(got) != sorted(inp):
+        errs.append(f"{batch}: id 不一致，缺 {sorted(set(inp) - set(got))}，多 {sorted(set(got) - set(inp))}")
+    for e in out:
+        tag = f"{batch}/{e.get('id')}"
+        if set(e) != {"id", "usage_anime", "usage_novel"}:
+            errs.append(f"{tag}: 只能有 id、usage_anime、usage_novel 三个键，现有 {sorted(e)}")
+        for k in ("usage_anime", "usage_novel"):
+            n = len(CJK.findall(e.get(k) or ""))
+            if not 70 <= n <= 260:
+                errs.append(f"{tag}: {k} {n} 字，应在 70–260")
+            if re.search(r"短剧|竖屏|[1-3]\s*分钟一集", e.get(k) or ""):
+                errs.append(f"{tag}: {k} 还在写短剧")
+        if e.get("usage_anime") and e.get("usage_anime") == e.get("usage_novel"):
+            errs.append(f"{tag}: 两种用法写成了同一段")
+    return errs
+
+
 def check(batch):
     errs = []
     bp, ep = os.path.join(KB, "batches", batch + ".json"), os.path.join(KB, "entries", batch + ".json")
@@ -28,6 +49,8 @@ def check(batch):
     except Exception as ex:
         return [f"{batch}: JSON 解析失败 {ex}"]
     inp = {x["id"]: x for x in json.load(open(bp, encoding="utf-8"))}
+    if batch[0] == "U":
+        return check_usage(batch, out, inp)
     got = [e.get("id") for e in out]
     if sorted(got) != sorted(inp):
         errs.append(f"{batch}: id 不一致，缺 {sorted(set(inp) - set(got))}，多 {sorted(set(got) - set(inp))}")
@@ -66,7 +89,7 @@ def check(batch):
     return errs
 
 
-batches = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(KB, "batches", "[YX]*.json")))
+batches = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(KB, "batches", "[YX]*.json")) + glob.glob(os.path.join(KB, "entries", "U*.json")))
 allerr = [x for b in batches for x in check(b)]
 print("\n".join(allerr) if allerr else f"OK：{len(batches)} 个批次全部通过")
 sys.exit(1 if allerr else 0)
