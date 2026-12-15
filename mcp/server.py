@@ -117,6 +117,86 @@ def t_context(keys, brief_mode=True):
     return head + "\n\n" + "\n\n".join(out) + tail
 
 
+def resolve(name):
+    """combos / related 里的名字可能写成「双马尾(ツインテール)」，整体找不到时分别试括号外和括号内。"""
+    e = find(name)
+    if e:
+        return e
+    outer = re.sub(r"[（(].*?[）)]", "", name)
+    for n in [outer, *re.findall(r"[（(](.*?)[）)]", name)]:
+        if n.strip() and (e := find(n)):
+            return e
+    return None
+
+
+PACK_MODS = ("语言", "行为", "套路")
+
+
+def t_pack(archetype, modules=None, per_module=4, brief_mode=True):
+    """以一个角色原型为中心，按条目之间的互链和提及，挑出相配的语言、行为、套路条目，打包成一份创作参考。"""
+    a = find(archetype) or resolve(archetype)
+    if not a:
+        alt = t_search(archetype, module="角色", limit=5)["results"]
+        return f"没有找到角色原型「{archetype}」。" + ("相近条目：" + "、".join(f"{r['名称']}（{r['id']}）" for r in alt) if alt else "")
+    mods = [m for m in (modules or PACK_MODS) if m]
+    n = max(1, min(int(per_module or 4), 8))
+    # 原型的各种叫法：中文名去括号、括号内、日文、英文、别名
+    toks = {t for t in [re.sub(r"[（(].*?[）)]", "", a["zh"]), *re.findall(r"[（(](.*?)[）)]", a["zh"]), a["ja"], a["en"], *a["alias"]]
+            if t and len(t) >= 2}
+    fwd = {}
+    for f, label in (("combos", "原型条目列为常见组合"), ("related", "原型条目列为相关")):
+        for x in a[f]:
+            e = resolve(x)
+            if e and e["id"] != a["id"]:
+                fwd.setdefault(e["id"], label)
+    count = lambda v: sum((" ".join(v) if isinstance(v, list) else (v or "")).count(t) for t in toks)
+    names = {"combos": "常见组合", "related": "相关", "parents": "上位"}
+    picked = {m: [] for m in mods}
+    for e in db()["kb"]:
+        if e["st"] != "现役" or e["mod"] not in picked or e["id"] == a["id"]:
+            continue
+        sc, why = 0, []
+        if e["id"] in fwd:
+            sc += 5
+            why.append(fwd[e["id"]])
+        back = [f for f in ("combos", "related", "parents") if any((r := resolve(x)) and r["id"] == a["id"] for x in e[f])]
+        if back:
+            sc += 4 + (3 if "parents" in back else 0)
+            why.append("本条把原型列为" + "/".join(names[f] for f in back))
+        if any(t in e["zh"] or t in e["ja"] for t in toks):
+            sc += 4
+            why.append("名称里带原型名")
+        hits = []
+        for f, label in (("def", "定义"), ("variants", "变体"), ("ex", "示范"), ("structure", "用法"), ("elements", "要素"),
+                         ("ua", "动画用法"), ("un", "轻小说用法")):
+            k = count(e.get(f))
+            if k:
+                sc += min(k, 3)
+                hits.append(label)
+        if hits:
+            why.append("、".join(hits) + "里写到原型")
+        if sc:
+            picked[e["mod"]].append((sc, e["tier"] == "A", e, why))
+    out = [f"# 角色原型创作包：{a['zh']}（猫叔的日式二次元创作仓库）",
+           "按条目之间的互链（常见组合、相关）和正文提及挑选，排在前面的关联更直接。事实项来自所列来源；标「分析」的段落是编者归纳。",
+           "", md(a, full=False)]
+    more = []
+    for m in mods:
+        rows = sorted(picked[m], key=lambda r: (-r[0], not r[1]))
+        if not rows:
+            out += ["", f"# {m}", f"没有找到与这个原型直接关联的{m}条目，可以用 kb_search 按关键词找。"]
+            continue
+        out += ["", f"# {m}（关联 {len(rows)} 条，列前 {min(n, len(rows))} 条）"]
+        for _, _, e, why in rows[:n]:
+            out += ["", "> 关联：" + "；".join(why), "", md(e, full=not brief_mode)]
+        if len(rows) > n:
+            more.append(f"{m}：" + "、".join(f"{e['zh']}（{e['id']}）" for _, _, e, _ in rows[n:n + 10]))
+    if more:
+        out += ["", "其余候选（可用 kb_get 取全文）", *("- " + x for x in more)]
+    out += ["", ATTRIBUTION]
+    return "\n".join(out)
+
+
 def t_dims():
     d = db()
     mods = {}
@@ -171,6 +251,12 @@ TOOLS = [
     {"name": "kb_context", "description": "把多个条目打包成一份给剧本创作用的参考（最多 12 个），适合直接放进写剧本的上下文。brief=true 时只保留定义、要素、结构、喜好、雷区、编剧用法。",
      "inputSchema": {**S(keys={"type": "array", "items": {"type": "string"}, "description": "条目 id 或名称"},
                          brief={"type": "boolean", "default": True}), "required": ["keys"]}},
+    {"name": "kb_pack", "description": "角色原型创作包：给一个角色原型（如 傲娇 / ツンデレ / 恶役千金 / k067），按条目之间的互链和正文提及，挑出与它相配的语言（人称、句尾、口癖）、行为（反应、互动）、套路条目，连同原型本身打包成一份创作参考，每条附关联理由和自写示范。",
+     "inputSchema": {**S(archetype={"type": "string", "description": "角色原型的 id 或名称（中/日/英/别名）"},
+                         modules={"type": "array", "items": {"type": "string", "enum": ["语言", "行为", "套路", "世界观", "编剧结构", "形式类型", "角色", "术语"]},
+                                  "description": "要打包的模块，默认 语言、行为、套路"},
+                         per_module={"type": "integer", "default": 4, "maximum": 8, "description": "每个模块最多取几条"},
+                         brief={"type": "boolean", "default": True}), "required": ["archetype"]}},
     {"name": "kb_dimensions", "description": "列出知识库的模块、子类、依据等级及各自条目数。", "inputSchema": S()},
     {"name": "trend_tag", "description": "查询某个题材 / 属性标签 2018 年以来在动画、漫画、なろう小说中的逐年占比（分男性向 / 女性向），以及日本本土偏好指标。",
      "inputSchema": {**S(name={"type": "string", "description": "标签中文名或原名，如 异世界 / Isekai / 悪役令嬢"}), "required": ["name"]}},
@@ -178,6 +264,7 @@ TOOLS = [
      "inputSchema": S(query={"type": "string"}, limit={"type": "integer", "default": 20})},
 ]
 CALL = {"kb_search": t_search, "kb_get": t_get, "kb_context": lambda keys, brief=True: t_context(keys, brief),
+        "kb_pack": lambda archetype, modules=None, per_module=4, brief=True: t_pack(archetype, modules, per_module, brief),
         "kb_dimensions": t_dims, "trend_tag": t_trend, "market_facts": t_facts}
 
 
@@ -187,7 +274,7 @@ def handle(m):
         v = p.get("protocolVersion")
         return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}},
                 "serverInfo": {"name": "jp-acg-kb", "version": "1.0.0"},
-                "instructions": "猫叔的日式二次元创作仓库（日番与轻小说编剧知识库）：先 kb_search 找条目（默认不含已存档条目），再 kb_get 或 kb_context 取全文。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
+                "instructions": "猫叔的日式二次元创作仓库（日番与轻小说编剧知识库）：先 kb_search 找条目（默认不含已存档条目），再 kb_get 或 kb_context 取全文；围绕一个角色原型写戏时用 kb_pack 一次取齐相配的语言、行为、套路条目。标「分析」的段落是编者归纳；依据为「通识」的条目需核对。引用请署名，不可商用。"}
     if method == "ping":
         return {}
     if method == "tools/list":
