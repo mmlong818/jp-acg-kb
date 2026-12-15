@@ -48,6 +48,9 @@ def check(batch):
             ex = e.get("examples") or []
             if not 3 <= len(ex) <= 6:
                 errs.append(f"{tag}: examples 应为 3–6 项，现有 {len(ex)}")
+            for x in ex:   # 日文示范句要带中文意思：至少两组括号（中文意思）（说话人）
+                if len(re.findall(r"[ぁ-ゖ]", x)) >= 3 and not re.search(r"（[^（）]+）\s*（[^（）]+）\s*$", x):
+                    errs.append(f"{tag}: 日文示范句缺中文意思：{x[:40]}")
             for k in ("usage_anime", "usage_novel"):
                 if not an.get(k):
                     errs.append(f"{tag}: analysis.{k} 为空")

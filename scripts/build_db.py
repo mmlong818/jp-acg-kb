@@ -254,6 +254,8 @@ if os.path.isdir(os.path.join(KBD, "entries")):
     kb_norm = lambda s: re.sub(r"[\s　!！?？~〜～・\-—:：、,。.「」『』（）()\[\]<>…|']", "", s).lower()
     ud = os.path.join(KBD, "sources", "umbrella")   # 类型学总论条目全文，撰写时按段落检索给过
     umb = kb_norm("".join(json.load(open(os.path.join(ud, f), encoding="utf-8"))["raw"] for f in os.listdir(ud))) if os.path.isdir(ud) else ""
+    ap = os.path.join(KBD, "works_alias.json")   # 核对后改了写法的代表作 → 原文写法
+    walias = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
     dropped = []
     for fn in sorted(os.listdir(os.path.join(KBD, "entries"))):
         try:
@@ -286,7 +288,7 @@ if os.path.isdir(os.path.join(KBD, "entries")):
             kept = []
             for w in e.get("works") or []:
                 # 写法「日文原名（中文译名）」：原名或括号里的译名任一能在原文里找到即可
-                names = [re.sub(r"[（(].*?[）)]", "", w)] + re.findall(r"[（(](.*?)[）)]", w)
+                names = [re.sub(r"[（(].*?[）)]", "", w)] + re.findall(r"[（(](.*?)[）)]", w) + [walias.get(w, "")]
                 ks = [kb_norm(n) for n in names if kb_norm(n)]
                 (kept if any(k in hay or k[:6] in hay for k in ks) else dropped).append(w)
             e["works"] = kept
