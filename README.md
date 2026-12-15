@@ -34,7 +34,7 @@ SELECT name_zh, definition, structure, variants, pitfalls, short_drama
 FROM kb_entries WHERE name_ja='ざまぁ' OR aliases LIKE '%ざまぁ%';
 ```
 
-**取材来源**：萌娘百科、同人用語の基礎知識、日文维基百科（概念条目，以及「なろう系」「悪役令嬢」等约 100 个类型学总论条目的相关段落）、pixiv 标签（一句话释义与作品量）、AniList 与 VNDB 的属性定义、All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，约 460 条概念据此补充了要素、变体和代表作）。pixiv 百科事典和 TV Tropes 在 robots.txt 里明确禁止 AI 爬虫，niconico 大百科与アニヲタWiki 拒绝脚本访问，均未纳入，也没有绕过。
+**取材来源**：萌娘百科、同人用語の基礎知識、日文维基百科（概念条目，以及「なろう系」「悪役令嬢」等约 100 个类型学总论条目的相关段落）、pixiv 标签（一句话释义与作品量）、AniList 与 VNDB 的属性定义、All The Tropes（TV Tropes 的社区分支，CC BY-SA 4.0；用 2024-02 的公开整站备份离线匹配，388 条概念据此补充了要素、变体和代表作）。各来源都只用于提炼概念、模式与事实，条目以中文自行撰写，未翻译或改编原文。pixiv 百科事典和 TV Tropes 在 robots.txt 里明确禁止 AI 爬虫，niconico 大百科与アニヲタWiki 拒绝脚本访问，均未纳入，也没有绕过。
 
 **读条目时要知道的**
 
