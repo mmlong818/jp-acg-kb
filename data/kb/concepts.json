@@ -19477,5 +19477,101 @@
   "id": "p042",
   "tier": "B",
   "sub": "场景"
+ },
+ {
+  "name_zh": "读懂沉默(以心伝心)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "以心伝心",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 257,
+  "core": true,
+  "id": "p043",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "敞开心扉(心を開く)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "心を開く",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 256,
+  "core": true,
+  "id": "p044",
+  "tier": "A",
+  "sub": "篇章"
+ },
+ {
+  "name_zh": "第一次的笑容(初めての笑顔)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "初めての笑顔",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 255,
+  "core": true,
+  "id": "p045",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "沉默者开口(無口が喋る)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "無口が喋る",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 254,
+  "core": true,
+  "id": "p046",
+  "tier": "A",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "无言的相处(無言の時間)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "無言の時間",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 253,
+  "core": true,
+  "id": "p047",
+  "tier": "B",
+  "sub": "场景"
+ },
+ {
+  "name_zh": "学会感情(感情を知る)",
+  "dims": [
+   "套路"
+  ],
+  "name_ja": "感情を知る",
+  "name_en": "",
+  "anilist": [],
+  "narou": [],
+  "vndb": [],
+  "weight": 252,
+  "core": true,
+  "id": "p048",
+  "tier": "A",
+  "sub": "篇章"
  }
 ]
