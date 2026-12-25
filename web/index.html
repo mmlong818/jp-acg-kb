@@ -395,7 +395,7 @@ function entryHtml(e){
 const VIEWS=[["kb","知识库",viewKB],["overview","趋势",viewOverview],["elements","元素库",viewElements],["combo","组合审查",viewCombo],["works","作品",viewWorks],["narou","なろう",viewNarou],["chars","角色",viewChars],["ranks","榜单",viewRanks],["about","说明",viewAbout]];
 function route(){const k=(location.hash||"#kb").slice(1),v=VIEWS.find(x=>x[0]===k)||VIEWS[0];
   $("#nav").innerHTML=VIEWS.map(x=>`<a href="#${x[0]}" class="${x===v?"on":""}">${x[1]}</a>`).join("");tip.style.display="none";v[2]()}
-$("#gen").textContent=` 数据截至 ${D.meta.generated}。`;$("#foot").textContent="本地静态页 · 数据文件 data.js";
+$("#gen").textContent=` 数据截至 ${D.meta.generated}。`;$("#foot").textContent="静态页 · 数据文件 data.js";
 addEventListener("hashchange",route);route();
 </script>
 </body>
