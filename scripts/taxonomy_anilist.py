@@ -94,10 +94,10 @@ ZH = {
     "Scuba Diving": "潜水", "Acrobatics": "杂技", "Parkour": "跑酷", "Skateboarding": "滑板", "Judo": "柔道", "Sumo": "相扑",
     "Tennis": "网球", "Wrestling": "摔跤", "Ice Sports": "冰上运动", "Surfing": "冲浪", "Cheerleading": "啦啦队", "Golf": "高尔夫",
     "Fencing": "击剑", "Rugby": "橄榄球", "Table Tennis": "乒乓球", "Cycling": "自行车", "Airsoft": "生存游戏(气枪)", "American Football": "美式橄榄球",
-    "Go": "围棋", "Lacrosse": "长曲棍球", "Handball": "手球", "Kendo": "剑道", "Kyudo": "弓道", "Horse Racing": "赛马",
+    "Go": "围棋", "Lacrosse": "长曲棍球", "Handball": "手球", "Kendo": "剑道", "Kyudo": "弓道", "Horse Racing": "赛马", "Bowling": "保龄球",
     # 其他主题
     "Gore": "血腥", "Found Family": "非血缘家人", "Politics": "政治", "War": "战争", "Philosophy": "哲学", "LGBTQ+ Themes": "LGBTQ+",
-    "Reincarnation": "转生", "Travel": "旅行", "Crime": "犯罪", "Animals": "动物", "Survival": "生存", "Meta": "元叙事",
+    "Reincarnation": "转生", "Wuxia": "武侠", "Travel": "旅行", "Crime": "犯罪", "Animals": "动物", "Survival": "生存", "Meta": "元叙事",
     "Body Horror": "肉体恐怖", "Memory Manipulation": "记忆操纵", "Religion": "宗教", "Royal Affairs": "王室/宫廷", "Educational": "科普",
     "Otaku Culture": "宅文化", "Adoption": "收养", "Terrorism": "恐怖主义", "Chibi": "Q版", "Slavery": "奴隶", "Lost Civilization": "失落文明",
     "Marriage": "婚姻", "Creature Taming": "驯兽/从魔", "Economics": "经济", "Cosmic Horror": "克苏鲁式恐怖", "Drugs": "毒品",
