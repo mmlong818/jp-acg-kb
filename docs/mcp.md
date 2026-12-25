@@ -1,0 +1,31 @@
+# 作为 MCP 使用
+
+`mcp/server.py` 是一个 stdio MCP 服务器，只用 Python 标准库（3.9+），不需要装依赖。在仓库里运行时读 `web/data.js`；把这一个文件单独拷走使用时，用环境变量 `JP_ACG_KB_DATA` 指定 `data.js` 的路径。
+
+## 接入
+
+Claude Code：
+
+```bash
+claude mcp add jp-acg-kb -- python /path/to/jp-acg-kb/mcp/server.py
+```
+
+Claude Desktop 等用 JSON 配置的客户端：
+
+```json
+{"mcpServers": {"jp-acg-kb": {"command": "python", "args": ["/path/to/jp-acg-kb/mcp/server.py"]}}}
+```
+
+## 工具
+
+| 工具 | 用途 |
+|---|---|
+| `kb_search` | 按中 / 日 / 英关键词搜条目，可按模块、档位筛选；默认不含存档条目（`archived=true` 时包括） |
+| `kb_get` | 按 id 或名称取一个条目全文（含来源链接） |
+| `kb_context` | 把最多 12 个条目打包成一份创作参考，直接放进写剧本的上下文 |
+| `kb_pack` | 角色原型创作包：给一个原型（如 傲娇 / ツンデレ），按条目互链和正文提及挑出相配的语言、行为、套路条目，连同原型一起打包，每条附关联理由 |
+| `kb_dimensions` | 列出模块、子类、依据等级与条目数 |
+| `trend_tag` | 某标签 2018 年以来在动画、漫画、なろう中的逐年占比（分男性向 / 女性向） |
+| `market_facts` | 短剧 / AI 动画市场事实、漫画平台年榜、奖项榜单，带来源链接 |
+
+返回内容末尾附署名行；转载请保留。
