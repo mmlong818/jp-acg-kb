@@ -350,7 +350,7 @@ const kb={dim:"",q:"",id:null,g:"",sort:"w",st:"现役"};
 const MODS=["术语","形式类型","世界观","角色","语言","行为","套路","编剧结构"];
 const KB=D.kb||[], KBN=new Map();KB.forEach(e=>{KBN.set(e.zh,e);(e.alias||[]).forEach(a=>KBN.has(a)||KBN.set(a,e));if(e.ja)KBN.has(e.ja)||KBN.set(e.ja,e)});
 const GL={"百科":"有百科原文依据","定义":"仅有属性定义为依据","通识":"无来源，按通识写"};
-function kbLink(n){const e=KBN.get(n)||KBN.get(String(n).replace(/[（(].*$/,""));return e?`<a data-kb="${e.id}">${esc(n)}</a>`:esc(n)}
+function kbLink(n){const e=KBN.get(n)||KBN.get(String(n).replace(/[（(].*$/,""));return e&&e.st!=="存档"?`<a data-kb="${e.id}">${esc(n)}</a>`:esc(n)}
 function viewKB(){
   if(!KB.length){lip.innerHTML="";main.innerHTML=`<p class="note">知识库条目尚未生成。</p>`;return}
   const inSt=e=>!kb.st||e.st===kb.st;

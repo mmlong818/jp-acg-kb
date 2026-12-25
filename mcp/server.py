@@ -34,11 +34,19 @@ def db():
     if DB is None:
         DB = load()
         DB["_byid"] = {e["id"]: e for e in DB["kb"]}
-        DB["_byname"] = {}
+        # 名称 -> 条目，规则与浏览页 web/index.html 的 KBN 相同：中文名最优先，别名、日文名先到先得
+        exact, loose = {}, {}
         for e in DB["kb"]:
-            for n in [e["zh"], e["ja"], e["en"], *e["alias"]]:
+            exact[e["zh"]] = e
+            loose[norm(e["zh"])] = e
+            for n in [*e["alias"], e["ja"]]:
                 if n:
-                    DB["_byname"].setdefault(norm(n), e)
+                    exact.setdefault(n, e)
+                    loose.setdefault(norm(n), e)
+        for e in DB["kb"]:   # 英文名只用于宽松查找，排在最后
+            if e["en"]:
+                loose.setdefault(norm(e["en"]), e)
+        DB["_byname"], DB["_loose"] = exact, loose
     return DB
 
 
@@ -46,9 +54,28 @@ def norm(s):
     return re.sub(r"[\s・·、，,。.「」『』()（）\-_/]", "", str(s)).lower()
 
 
+def lookup(name):
+    """名称 -> 条目，与浏览页相同：先整体精确匹配，找不到再去掉第一个括号及其后的部分。"""
+    m = db()["_byname"]
+    return m.get(name) or m.get(re.sub(r"[（(].*$", "", name))
+
+
+def resolve(name):
+    """条目互链（上位、相关、常见组合）里的名字 -> 条目，与浏览页的 kbLink 相同：对应条目已存档时不算链接。"""
+    e = lookup(str(name))
+    return e if e and e["st"] != "存档" else None
+
+
 def find(key):
-    d = db()
-    return d["_byid"].get(str(key).strip()) or d["_byname"].get(norm(key))
+    """用户给的 id 或名称 -> 条目（含存档条目）。先按 id，再按浏览页的名称规则，最后忽略大小写、空格和标点宽松匹配（含英文名、括号内外分别试）。"""
+    d, key = db(), str(key).strip()
+    e = d["_byid"].get(key) or lookup(key) or d["_loose"].get(norm(key))
+    if e:
+        return e
+    for n in [re.sub(r"[（(].*?[）)]", "", key), *re.findall(r"[（(](.*?)[）)]", key)]:
+        if n.strip() and (e := d["_loose"].get(norm(n))):
+            return e
+    return None
 
 
 def score(e, q):
@@ -125,24 +152,12 @@ def t_context(keys, brief_mode=True):
     return head + "\n\n" + "\n\n".join(out) + tail
 
 
-def resolve(name):
-    """combos / related 里的名字可能写成「双马尾(ツインテール)」，整体找不到时分别试括号外和括号内。"""
-    e = find(name)
-    if e:
-        return e
-    outer = re.sub(r"[（(].*?[）)]", "", name)
-    for n in [outer, *re.findall(r"[（(](.*?)[）)]", name)]:
-        if n.strip() and (e := find(n)):
-            return e
-    return None
-
-
 PACK_MODS = ("语言", "行为", "套路")
 
 
 def t_pack(archetype, modules=None, per_module=4, brief_mode=True):
     """以一个角色原型为中心，按条目之间的互链和提及，挑出相配的语言、行为、套路条目，打包成一份创作参考。"""
-    a = find(archetype) or resolve(archetype)
+    a = find(archetype)
     if not a:
         alt = t_search(archetype, module="角色", limit=5)["results"]
         return f"没有找到角色原型「{archetype}」。" + ("相近条目：" + "、".join(f"{r['名称']}（{r['id']}）" for r in alt) if alt else "")
