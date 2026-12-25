@@ -29,3 +29,13 @@ Claude Desktop 等用 JSON 配置的客户端：
 | `market_facts` | 短剧 / AI 动画市场事实、漫画平台年榜、奖项榜单，带来源链接 |
 
 返回内容末尾附署名行；转载请保留。
+
+## 名称解析
+
+`kb_get`、`kb_context`、`kb_pack` 按名称找条目，以及 `kb_pack` 跟随条目互链时，用的是和浏览页同一套规则：中文正式名优先，其次别名、日文名；互链里的名字对应的条目已存档时不算链接。按名称找条目时，这套规则找不到还会忽略大小写、空格和标点再试一次（含英文名）。
+
+页面（`web/index.html` 的 `KBN`、`kbLink`）和服务器（`mcp/server.py` 的 `lookup`、`resolve`、`find`）各有一份实现，改了其中一边之后核对一遍：
+
+```bash
+python -X utf8 scripts/check_mcp_resolve.py   # 需要 node；有不一致时退出码为 1
+```
