@@ -28,9 +28,11 @@ python export_web.py           # data/jp_acg.db -> web/data.js
 ```bash
 python build_concepts.py                       # 从库内标签合并出 data/kb/concepts.json（日文名在 names.json）
 python build_concepts_media.py                 # 追加漫画/游戏/日剧/通用技法的概念（m001…），要增删就改这个文件里的清单
+python build_concepts_writing.py               # 追加人工拟定的语言 y、行为 x、编剧结构 s、世界观子系统 w、术语 t、套路篇章与场景 p 概念，清单同样在文件里
 for s in defs moegirl doujin pixiv jawiki umbrella; do python fetch_kb_sources.py $s; done   # jawiki 与 umbrella 同主机，不要并发
-python prepare_kb_batches.py                   # 打包成 data/kb/batches/A01.. B01.. M01..
+python prepare_kb_batches.py                   # 打包成 data/kb/batches/A01.. B01.. M01..；带参数（如 y x）时只打 id 以这些字母开头的概念
 # 每个批次交给模型按 data/kb/WRITING_GUIDE.md 撰写，输出到 data/kb/entries/<批次>.json
+python -X utf8 check_kb_entries.py <批次名>    # 校验写好的条目是否符合 WRITING_GUIDE.md，有问题时退出码为 1
 python build_db.py && python export_web.py
 ```
 
@@ -47,6 +49,14 @@ python build_db.py && python export_web.py
 ```
 
 只改某个条目：直接编辑 `data/kb/entries/` 里对应的 JSON，再跑最后一行。
+
+给已有条目批量补内容的辅助脚本（同一 id 以文件名排序最后的条目文件为准，只替换相关文本，不重排原文件）：
+
+| 脚本 | 用途 |
+|---|---|
+| `merge_links.py <补链文件>` | 把补链结果（每项含 `id`、`combos_add`、`related_add`）追加到对应条目的 `combos` / `related` |
+| `prepare_usage_batches.py` | 给还没有编剧用法的现役条目准备补写批次 `data/kb/batches/U##.json`，每批 20 条 |
+| `merge_usage.py` | 把 `data/kb/entries/U##.json` 里补写的 `usage_anime` / `usage_novel` 合并回原条目文件，合并完删除 U 文件 |
 
 ## 更新在线浏览页
 
