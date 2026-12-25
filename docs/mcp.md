@@ -1,6 +1,6 @@
 # 作为 MCP 使用
 
-`mcp/server.py` 是一个 stdio MCP 服务器，只用 Python 标准库（3.9+），不需要装依赖。在仓库里运行时读 `web/data.js`；把这一个文件单独拷走使用时，用环境变量 `JP_ACG_KB_DATA` 指定 `data.js` 的路径。
+`mcp/server.py` 是一个 stdio MCP 服务器，只用 Python 标准库（3.9+），不需要装依赖。在仓库里运行时读 `web/data.js`；把这一个文件单独拷走也能用，首次调用时会从在线浏览页下载数据并缓存 7 天（环境变量 `JP_ACG_KB_DATA` 可指定数据文件）。
 
 ## 接入
 
